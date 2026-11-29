@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ d.jobTitle or 'Cover letter' }}</title>
+<style>{% include '_style.css.j2' %}
+.letter { padding: 18mm 20mm 0; font-size: 10.2pt; }
+.letter header { border-bottom: 1.4pt solid var(--accent); padding-bottom: 8pt; margin-bottom: 16pt; }
+.band-head { background: var(--band-bg); color: var(--band-fg); padding: 14mm 20mm 9mm; }
+.band-head .title, .band-head .contact { color: var(--band-fg); opacity: .9; }
+.meta { color: var(--muted); margin-bottom: 12pt; }
+.letter p { margin: 0 0 9pt; text-align: justify; }
+html[lang=km] .letter p, html[lang=zh] .letter p { text-align: left; }
+.sign { margin-top: 16pt; }
+</style>
+</head>
+{% set banded = L.family in ('banner', 'sidebar-left', 'sidebar-right') %}
+<body class="letter-body tpl-{{ tid }}">
+{% if watermark %}<div class="wm"><span>{{ watermark_text }}</span></div><div class="wm-foot">{{ watermark_text }}</div>{% endif %}
+<div class="page">
+  {% set head %}<h1>{{ d.senderName }}</h1>{% if d.senderTitle %}<div class="title">{{ d.senderTitle }}</div>{% endif %}
+    <div class="contact">{% for v in [d.senderPhone, d.senderEmail, d.senderAddress] if v %}<span>{{ v }}</span>{% endfor %}</div>{% endset %}
+  {% if banded %}<div class="band-head">{{ head }}</div>{% endif %}
+  <div class="letter">
+    {% if not banded %}<header class="{% if L.align == 'center' %}center-head{% endif %}">{{ head }}</header>{% endif %}
+    <div class="meta">
+      {% if d.date %}<div>{{ d.date }}</div>{% endif %}
+      {% if d.hiringManager %}<div>{{ d.hiringManager }}</div>{% endif %}
+      {% if d.company %}<div>{{ d.company }}</div>{% endif %}
+      {% if d.companyAddress %}<div>{{ d.companyAddress }}</div>{% endif %}
+    </div>
+    {% if d.jobTitle %}<p><b>{{ t('letter.re', job=d.jobTitle) }}</b></p>{% endif %}
+    <p>{% if d.hiringManager %}{{ t('letter.dear', name=d.hiringManager) }}{% else %}{{ t('letter.dear_default') }}{% endif %}</p>
+    {% for para in d.body | paragraphs %}<p>{{ para }}</p>{% endfor %}
+    <div class="sign"><p>{{ d.closing or t('letter.sincerely') }}</p><p><b>{{ d.senderName }}</b></p></div>
+  </div>
+</div>
+</body>
+</html>

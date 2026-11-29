@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+.local-test-accounts.txt
+*.pem
+# python
+__pycache__/
+*.pyc
+backend/.venv/
+backend/data/
+backend/storage/
+backend/backups/
+.pytest_cache/
+# node
+node_modules/
+web/dist/
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json

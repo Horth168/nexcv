@@ -1,0 +1,26 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/noto-sans-khmer'
+import '@fontsource/noto-sans-sc/400.css'
+import '@fontsource/noto-sans-sc/700.css'
+import './index.css'
+import App from './App'
+import { I18nProvider } from './i18n'
+import { AppProvider } from './lib/app'
+import { initTelegram } from './lib/telegram'
+
+initTelegram()
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <I18nProvider>
+        <AppProvider>
+          <App />
+        </AppProvider>
+      </I18nProvider>
+    </BrowserRouter>
+  </React.StrictMode>,
+)

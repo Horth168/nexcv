@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-soft text-navy antialiased; overflow-x: hidden; }
+html[data-lang='km'] body { line-height: 1.7; }
+input, textarea, select { font-size: 16px; } /* no iOS zoom-on-focus */
+@media (min-width: 640px) { input, textarea, select { font-size: 15px; } }
+.in-telegram body { overscroll-behavior: none; }
