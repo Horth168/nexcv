@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.cvschema import normalize_cv, normalize_letter
 from app.database import get_db
 from app.models import CoverLetter, CvDocument, CvTemplate, CvVersion, User
@@ -238,5 +239,8 @@ def restore_version(doc_id: str, version_id: int, user: User = Depends(get_curre
 @router.post("/uploads/photo")
 async def upload_photo(file: UploadFile = File(...), user: User = Depends(get_current_user)):
     data = await storage.read_image(file)
+    if settings.STORAGE_PROVIDER == "inline":   # free hosting without a disk/bucket: keep the photo in the CV data
+        import base64
+        return {"photo": "data:image/jpeg;base64," + base64.b64encode(data).decode()}
     key = storage.save(data, prefix=f"photos/{user.public_id}")
     return {"photo": f"upload:{key}"}

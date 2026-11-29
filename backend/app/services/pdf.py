@@ -24,7 +24,9 @@ _browser = None
 _loop = None
 _lock: asyncio.Lock | None = None
 _sem: asyncio.Semaphore | None = None
-MAX_CONCURRENT = 3   # concurrent renders per process (keeps memory bounded on small servers)
+from app.config import settings
+
+MAX_CONCURRENT = max(1, settings.PDF_MAX_CONCURRENT)   # concurrent renders per process (bounds memory)
 
 
 def _bind_loop() -> None:
@@ -42,7 +44,8 @@ async def _get_browser():
         if _browser is None or not _browser.is_connected():
             from playwright.async_api import async_playwright
             _pw = await async_playwright().start()
-            _browser = await _pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+            _browser = await _pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
+                                                        "--no-zygote", "--disable-extensions"])
     return _browser
 
 

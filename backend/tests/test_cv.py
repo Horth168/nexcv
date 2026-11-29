@@ -151,3 +151,18 @@ def test_templates_catalog(client):
     assert len([t for t in tpls if not t["is_premium"]]) == 10
     assert len([t for t in tpls if t["is_premium"]]) >= 10
     assert all({"id", "name", "style", "categories", "languages", "layout", "version", "is_active", "preview_url"} <= t.keys() for t in tpls)
+
+
+def test_inline_photo_storage_for_free_hosting(client, user_headers, monkeypatch):
+    from PIL import Image
+    from app.config import settings
+    monkeypatch.setattr(settings, "STORAGE_PROVIDER", "inline")
+    buf = io.BytesIO()
+    Image.new("RGB", (40, 40), "blue").save(buf, "PNG")
+    r = client.post("/api/uploads/photo", headers=user_headers, files={"file": ("p.png", buf.getvalue(), "image/png")})
+    photo = r.json()["photo"]
+    assert photo.startswith("data:image/jpeg;base64,")
+    data = sample_cv("en")
+    data["personal"]["photo"] = photo
+    cv = client.post("/api/cvs", headers=user_headers, json={"template_id": "horizon", "data": data}).json()
+    assert cv["data"]["personal"]["photo"] == photo

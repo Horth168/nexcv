@@ -7,6 +7,18 @@ NexCV is deployed **separately from TicketNest**: new Render services, new datab
 * A domain (optional but recommended), e.g. `nexcv.app` and `api.nexcv.app`
 * Accounts: Render, Cloudflare (R2), Telegram (BotFather), ABA PayWay merchant (sandbox first)
 
+## Free setup (current render.yaml)
+| Piece | Free option | Limits to know |
+|---|---|---|
+| API | Render **free** web service (Docker) | Sleeps after ~15 min idle; the next request waits ~30–60 s. 512 MB RAM, so PDFs are made one at a time (`PDF_MAX_CONCURRENT=1`). 750 free instance-hours per workspace per month. |
+| Website | Render static site | Free. |
+| Database | **Neon** free PostgreSQL (neon.tech) | Does not expire (Render's free Postgres is deleted after 30 days, so it is not used). |
+| Photos | `STORAGE_PROVIDER=inline` | Photos are stored inside the CV data, so no paid disk or bucket is needed. |
+
+When NexCV gets real users, change `plan: free` to `starter` (no sleeping) in `render.yaml`; no code changes needed.
+Telegram webhooks and ABA callbacks still work on the free plan: the first request wakes the server, and
+Telegram retries if it is slow. Payments are also confirmed by the page itself while the user waits.
+
 ## 1. Create everything with the blueprint
 1. Render dashboard → **New → Blueprint** → choose the `nexcv` repository. Render reads `render.yaml` and creates:
    * `nexcv-api` — Docker web service (FastAPI + Chromium for PDFs). Plan **Starter** or higher: it must not sleep

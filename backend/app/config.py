@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     MAX_REQUEST_MB: int = 8
 
     # --- Storage ---
-    STORAGE_PROVIDER: str = "local"  # local | r2
+    STORAGE_PROVIDER: str = "local"  # local | r2 | inline (photos stored inside the CV data: free hosting)
     LOCAL_STORAGE_DIR: str = str(BASE_DIR / "storage")
     MAX_UPLOAD_MB: int = 5
     R2_ACCOUNT_ID: str = ""
@@ -76,7 +76,8 @@ class Settings(BaseSettings):
     INITIAL_ADMIN_PASSWORD: str = ""
 
     # --- PDF ---
-    PDF_ENGINE: str = "chromium"   # chromium (Playwright). "fake" is only used by tests that mock it.
+    PDF_ENGINE: str = "chromium"   # chromium (Playwright)
+    PDF_MAX_CONCURRENT: int = 3    # 1 on a 512 MB free instance
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod

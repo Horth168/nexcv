@@ -71,6 +71,8 @@ def _local_path(key: str) -> Path:
 
 
 def save(data: bytes, *, prefix: str, ext: str = ".jpg") -> str:
+    if settings.STORAGE_PROVIDER == "inline":
+        raise HTTPException(400, "storage_not_configured")
     key = f"{prefix}/{secrets.token_urlsafe(18)}{ext}"
     if settings.STORAGE_PROVIDER == "r2":
         _r2().put_object(Bucket=settings.R2_BUCKET, Key=key, Body=data, ContentType="image/jpeg")
@@ -82,6 +84,8 @@ def save(data: bytes, *, prefix: str, ext: str = ".jpg") -> str:
 
 
 def load(key: str) -> bytes | None:
+    if settings.STORAGE_PROVIDER == "inline":
+        return None
     try:
         if settings.STORAGE_PROVIDER == "r2":
             return _r2().get_object(Bucket=settings.R2_BUCKET, Key=key)["Body"].read()
