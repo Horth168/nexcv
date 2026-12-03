@@ -137,8 +137,23 @@ function Footer() {
     [t('nav.templates'), [['/templates', t('nav.templates')], ['/examples', t('nav.examples')], ['/quality', t('nav.quality')], ['/pricing', t('nav.pricing')]]],
     [t('legal.contactTitle'), [['/faq', t('nav.faq')], ['/contact', t('footer.contact')], ['/terms', t('footer.terms')], ['/privacy', t('footer.privacy')], ['/terms#refunds', t('footer.refund')]]],
   ]
-  return <footer className="mt-24 border-t border-slate-200 bg-white">
-    <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+  const quick: [string, string][] = [['/templates', t('nav.templates')], ['/pricing', t('nav.pricing')], ['/faq', t('nav.faq')],
+    ['/contact', t('footer.contact')], ['/terms', t('footer.terms')], ['/privacy', t('footer.privacy')]]
+  return <footer className="mt-20 border-t border-slate-200 bg-white md:mt-24">
+    {/* phones: one compact block — brand, the key links, settings, copyright */}
+    <div className="px-5 py-8 md:hidden">
+      <div className="flex items-center justify-between gap-3">
+        <FooterLogo />
+        <div className="flex items-center gap-0.5"><LangSelect compact /><ThemeToggle /></div>
+      </div>
+      <p className="mt-3 text-sm text-slate-500">{t('brand.tagline')}</p>
+      <nav className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        {quick.map(([to, l]) => <L key={to} to={to} className="text-slate-600 hover:text-brand">{l}</L>)}
+      </nav>
+      <p className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-400">© {new Date().getFullYear()} NexCV · {t('footer.rights')}</p>
+    </div>
+    {/* tablets and computers: full columns */}
+    <div className="mx-auto hidden max-w-6xl gap-10 px-5 py-14 md:grid md:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
         <FooterLogo />
         <p className="mt-4 max-w-xs font-display text-xl leading-snug text-navy">{t('brand.tagline')}</p>
@@ -154,7 +169,7 @@ function Footer() {
         {config?.telegram_mini_app_url && <a href={config.telegram_mini_app_url} className="press mt-4 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-navy hover:border-brand hover:text-brand">{t('footer.telegram')}<ArrowUpRight size={14} /></a>}
       </div>
     </div>
-    <div className="overflow-hidden border-t border-slate-200">
+    <div className="hidden overflow-hidden border-t border-slate-200 md:block">
       <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-2 px-5 pt-6">
         <p className="pb-6 text-xs text-slate-400">© {new Date().getFullYear()} NexCV. {t('footer.rights')}</p>
         <span aria-hidden className="select-none font-display text-[clamp(4rem,14vw,10rem)] leading-[0.8] text-slate-100">NexCV</span>

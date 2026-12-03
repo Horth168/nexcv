@@ -6,7 +6,7 @@ import { Logo } from '../components/Logo'
 import { QualityReport } from '../components/QualityReport'
 import { TemplateGrid } from '../components/Templates'
 import { useExamples } from '../components/ExamplePicker'
-import { Badge, Button, Card, Field, Input, L, Notice, PageTitle, Select, Spinner, useGo, Toggle } from '../components/ui'
+import { Badge, Button, Card, Field, Input, L, Notice, PageTitle, PasswordInput, Select, Spinner, useGo, Toggle } from '../components/ui'
 import { fmtDate, fmtMoney, useT } from '../i18n'
 import { api, ApiError, errKey } from '../lib/api'
 import { useApp } from '../lib/app'
@@ -135,7 +135,7 @@ export function Account() {
     {!me.email && <Card className="space-y-3 p-5"><h2 className="font-semibold text-navy">{t('acc.addEmail')}</h2><p className="text-sm text-slate-600">{t('acc.addEmailHint')}</p>
       <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); run(() => api('/api/me/email', { body: addEmail })) }}>
         <Input type="email" required placeholder={t('auth.email')} value={addEmail.email} onChange={(e) => setAddEmail({ ...addEmail, email: e.target.value })} />
-        <Input type="password" required minLength={8} placeholder={t('auth.password')} value={addEmail.password} onChange={(e) => setAddEmail({ ...addEmail, password: e.target.value })} />
+        <PasswordInput showLabel={t('auth.showPassword')} hideLabel={t('auth.hidePassword')} required minLength={8} placeholder={t('auth.password')} value={addEmail.password} onChange={(e) => setAddEmail({ ...addEmail, password: e.target.value })} />
         <Button className="sm:col-span-2">{t('common.save')}</Button></form></Card>}
     <Card className="space-y-3 p-5">
       <h2 className="font-semibold text-navy">{t('acc.telegram')}</h2>
@@ -153,8 +153,8 @@ export function Account() {
     <Card className="space-y-3 p-5">
       <h2 className="font-semibold text-navy">{t('acc.security')}</h2>
       {me.has_password && <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e: FormEvent) => { e.preventDefault(); run(async () => { const tk = await api('/api/auth/change-password', { body: pw }); (await import('../lib/api')).setTokens(tk) }) }}>
-        <Input type="password" required placeholder={t('f.currentPassword')} autoComplete="current-password" value={pw.current_password} onChange={(e) => setPw({ ...pw, current_password: e.target.value })} />
-        <Input type="password" required minLength={8} placeholder={t('f.newPassword')} autoComplete="new-password" value={pw.new_password} onChange={(e) => setPw({ ...pw, new_password: e.target.value })} />
+        <PasswordInput showLabel={t('auth.showPassword')} hideLabel={t('auth.hidePassword')} required placeholder={t('f.currentPassword')} autoComplete="current-password" value={pw.current_password} onChange={(e) => setPw({ ...pw, current_password: e.target.value })} />
+        <PasswordInput showLabel={t('auth.showPassword')} hideLabel={t('auth.hidePassword')} required minLength={8} placeholder={t('f.newPassword')} autoComplete="new-password" value={pw.new_password} onChange={(e) => setPw({ ...pw, new_password: e.target.value })} />
         <Button variant="secondary" className="sm:col-span-2">{t('acc.changePassword')}</Button></form>}
       <div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={() => api('/api/auth/logout-all', { method: 'POST' }).finally(() => { localStorage.removeItem('nexcv-auth'); location.href = '/' })}>{t('acc.logoutAll')}</Button><LogoutButton /></div>
     </Card>
@@ -163,7 +163,7 @@ export function Account() {
       <Button variant="secondary" onClick={exportData}>{t('acc.export')}</Button>
       <div className="rounded-xl bg-red-50 p-4"><h3 className="font-semibold text-red-800">{t('acc.delete')}</h3><p className="mt-1 text-sm text-red-800">{t('acc.deleteText')}</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2"><Input value={delText} onChange={(e) => setDelText(e.target.value)} placeholder="DELETE" />
-          {me.has_password && <Input type="password" value={delPw} onChange={(e) => setDelPw(e.target.value)} placeholder={t('f.password')} />}</div>
+          {me.has_password && <PasswordInput showLabel={t('auth.showPassword')} hideLabel={t('auth.hidePassword')} value={delPw} onChange={(e) => setDelPw(e.target.value)} placeholder={t('f.password')} />}</div>
         <Button variant="danger" className="mt-3" disabled={delText !== 'DELETE'} onClick={() => run(async () => { await api('/api/me/delete', { body: { confirm: delText, password: delPw } }); localStorage.removeItem('nexcv-auth'); location.href = '/' })}>{t('acc.delete')}</Button></div>
     </Card>
   </div></Layout>

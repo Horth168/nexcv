@@ -39,7 +39,7 @@ TEMPLATES: list[dict] = [
       layout=T(family="split", accent=NAVY, heading="caps-rule", font="sans", photo="square")),
 
     # ------------------------------------------------------------------ PREMIUM (12)
-    T(id="executive-gold", name="Executive Gold", style="executive", premium=True, cats=["management", "finance"],
+    T(id="executive-gold", name="Executive Gold", style="executive", premium=False, cats=["management", "finance"],
       layout=T(family="classic", accent=NAVY, accent2=GOLD, heading="gold-rule", font="serif", photo="none", align="center")),
     T(id="aurora", name="Aurora", style="creative", premium=True, cats=["marketing", "creative", "general"],
       layout=T(family="creative", accent="#7C3AED", accent2="#EC4899", heading="pill", font="sans", photo="round")),
@@ -51,14 +51,14 @@ TEMPLATES: list[dict] = [
     T(id="prism", name="Prism", style="creative", premium=True, cats=["marketing", "sales", "creative"],
       layout=T(family="sidebar-right", accent="#F97316", sidebar="#FFF7ED", sidebar_text="#7C2D12", heading="pill", font="sans",
                photo="round", bars=True)),
-    T(id="capital", name="Capital", style="corporate", premium=True, cats=["finance", "accounting", "management"],
+    T(id="capital", name="Capital", style="corporate", premium=False, cats=["finance", "accounting", "management"],
       layout=T(family="split", accent="#14532D", accent2=GOLD, heading="underline", font="serif", photo="none")),
     T(id="atlas", name="Atlas", style="international", premium=True, cats=["international", "management"],
       layout=T(family="sidebar-left", accent=GOLD, sidebar="#1E293B", sidebar_text="#F1F5F9", heading="gold-rule", font="serif",
                photo="round")),
     T(id="nova", name="Nova", style="modern", premium=True, cats=["it", "marketing", "general"],
       layout=T(family="timeline", accent=BLUE, accent2=GREEN, heading="bar", font="sans", photo="round")),
-    T(id="monarch", name="Monarch", style="executive", premium=True, cats=["management", "administration"],
+    T(id="monarch", name="Monarch", style="executive", premium=False, cats=["management", "administration"],
       layout=T(family="sidebar-right", accent=NAVY, sidebar="#F8FAFC", sidebar_text=NAVY, heading="gold-rule", font="serif",
                photo="square", accent2=GOLD)),
     T(id="zen", name="Zen", style="minimal", premium=True, cats=["education", "administration", "general"],
@@ -96,8 +96,18 @@ JOB_CATEGORIES = ["accounting", "finance", "administration", "sales", "marketing
                   "customer_service", "education", "management", "student", "fresh_graduate", "international"]
 
 
+CATALOG_REV = 2   # bump to re-apply free/premium tiers + order from code ONCE (rev 2: Executive Gold, Capital, Monarch free)
+
+
+def _ordered() -> list[dict]:
+    return [t for t in TEMPLATES if not t["premium"]] + [t for t in TEMPLATES if t["premium"]]
+
+
 def sync_templates(db: Session) -> None:
-    for i, spec in enumerate(TEMPLATES):
+    from app.models import SystemSetting
+    order = {spec["id"]: i for i, spec in enumerate(_ordered())}
+    for spec in TEMPLATES:
+        i = order[spec["id"]]
         row = db.get(CvTemplate, spec["id"])
         if row is None:
             db.add(CvTemplate(id=spec["id"], name=spec["name"], style=spec["style"], categories=spec["cats"],
@@ -105,6 +115,18 @@ def sync_templates(db: Session) -> None:
                               sort_order=i, preview_url=f"/templates/{spec['id']}.jpg"))
         elif row.version < TEMPLATE_VERSION or row.layout != spec["layout"]:
             row.layout, row.version = spec["layout"], max(row.version + 1, TEMPLATE_VERSION)
+    db.flush()
+    rev = db.get(SystemSetting, "catalog_rev")
+    if rev is None or int((rev.value or {}).get("rev", 0)) < CATALOG_REV:
+        # one-time catalog change: tiers and order come from code; later admin edits are kept
+        for spec in TEMPLATES:
+            row = db.get(CvTemplate, spec["id"])
+            if row:
+                row.is_premium, row.sort_order = spec["premium"], order[spec["id"]]
+        if rev is None:
+            db.add(SystemSetting(key="catalog_rev", value={"rev": CATALOG_REV}))
+        else:
+            rev.value = {"rev": CATALOG_REV}
     db.commit()
 
 

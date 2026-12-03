@@ -100,3 +100,16 @@ button, a, [role='button'] { -webkit-tap-highlight-color: transparent; }
 .dark .bg-slate-100\/60 { background-color: rgba(28, 39, 66, .6); }
 :root { --khqr-page: #FFFFFF; }
 .dark { --khqr-page: #111A2E; }
+
+/* ------------------------------------------------------------------ holographic showcase (sign-in panel) */
+@keyframes holo-shift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+.holo-sheen { background: linear-gradient(115deg, transparent 18%, rgba(255, 64, 200, .28) 32%, rgba(64, 224, 255, .3) 44%,
+  rgba(255, 236, 110, .22) 56%, rgba(120, 140, 255, .28) 68%, transparent 82%); background-size: 220% 100%;
+  mix-blend-mode: color-dodge; animation: holo-shift 6s linear infinite; }
+@keyframes sweep { 0% { transform: translateY(-120%); } 100% { transform: translateY(220%); } }
+.holo-sweep { background: linear-gradient(180deg, transparent, rgba(140, 200, 255, .55), transparent); animation: sweep 3.8s ease-in-out infinite; }
+@keyframes orbit { to { transform: rotateX(72deg) rotateZ(360deg); } }
+.orbit { transform: rotateX(72deg); animation: orbit 18s linear infinite; }
+@keyframes aurora { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -20px) scale(1.15); } }
+.aurora { animation: aurora 12s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .holo-sheen, .holo-sweep, .orbit, .aurora { animation: none !important; } }

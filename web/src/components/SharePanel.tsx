@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Copy, Link2, Lock } from 'lucide-react'
 import { api, errKey } from '../lib/api'
 import { fmtDate, useT } from '../i18n'
-import { Badge, Button, Field, Input, Notice, Select } from './ui'
+import { Badge, Button, Field, Input, Notice, PasswordInput, Select } from './ui'
 
 type Share = { id: number; hint: string; status: string; has_password: boolean; expires_at: string | null; created_at: string; views: number; url?: string }
 
@@ -28,7 +28,7 @@ export function SharePanel({ cvId }: { cvId: string }) {
     <div className="grid gap-3 sm:grid-cols-2">
       <Field label={t('share.expires')}><Select value={days} onChange={(e) => setDays(e.target.value)}>
         <option value="">{t('share.never')}</option>{[1, 7, 30, 90].map((n) => <option key={n} value={n}>{t('share.days', { n })}</option>)}</Select></Field>
-      <Field label={t('share.password')}><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></Field>
+      <Field label={t('share.password')}><PasswordInput showLabel={t('auth.showPassword')} hideLabel={t('auth.hidePassword')} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></Field>
     </div>
     <Button onClick={create}><Link2 size={16} />{t('share.create')}</Button>
     {err && <Notice tone="red">{err}</Notice>}

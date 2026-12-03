@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes, Children, InputHTMLAttributes, KeyboardEvent as RKeyboardEvent, ReactElement, ReactNode, TextareaHTMLAttributes, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Check, ChevronDown, X } from 'lucide-react'
+import { Check, ChevronDown, Eye, EyeOff, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
@@ -42,6 +42,21 @@ export function Field({ label, hint, children, className }: { label: ReactNode; 
 
 const inputCls = 'w-full rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-[15px] text-navy placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 transition-[border-color,box-shadow]'
 export const Input = (p: InputHTMLAttributes<HTMLInputElement>) => <input {...p} className={cx(inputCls, p.className)} />
+/** Password field with a show/hide eye button. */
+export function PasswordInput({ showLabel = 'Show password', hideLabel = 'Hide password', className, ...p }: InputHTMLAttributes<HTMLInputElement> & { showLabel?: string; hideLabel?: string }) {
+  const [show, setShow] = useState(false)
+  return <div className="relative">
+    <input {...p} type={show ? 'text' : 'password'} className={cx(inputCls, 'pr-11', className)} />
+    <button type="button" onClick={() => setShow(!show)} aria-label={show ? hideLabel : showLabel} title={show ? hideLabel : showLabel}
+      className="press absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-navy">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span key={show ? 'off' : 'on'} className="flex" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ duration: 0.15 }}>
+          {show ? <EyeOff size={17} /> : <Eye size={17} />}</motion.span>
+      </AnimatePresence>
+    </button>
+  </div>
+}
+
 export const TextArea = (p: TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea rows={4} {...p} className={cx(inputCls, 'leading-relaxed', p.className)} />
 
 // ------------------------------------------------------------------ custom pickers

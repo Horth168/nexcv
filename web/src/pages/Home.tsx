@@ -235,7 +235,7 @@ export default function Home() {
           <div className="paper-grid pointer-events-none absolute inset-0" aria-hidden />
           <div className="relative">
             <h2 className="mx-auto max-w-3xl font-display text-3xl leading-tight text-navy sm:text-5xl">{t('brand.supporting')}</h2>
-            <p className="mt-5 flex items-center justify-center gap-2 text-sm text-slate-500"><ShieldCheck size={16} className="text-success" />{t('home.trust')}</p>
+            <p className="mx-auto mt-5 max-w-md text-balance text-sm text-slate-500"><ShieldCheck size={16} className="-mt-0.5 mr-1.5 inline-block align-middle text-success" />{t('home.trust')}</p>
             <Button size="lg" className="group mt-8" onClick={() => go('/editor')}><Plus size={18} />{t('home.cta')}<ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Button>
           </div>
         </div>

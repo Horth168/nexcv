@@ -148,7 +148,8 @@ def test_examples_library(client):
 
 def test_templates_catalog(client):
     tpls = client.get("/api/templates").json()
-    assert len([t for t in tpls if not t["is_premium"]]) == 10
+    assert len([t for t in tpls if not t["is_premium"]]) == 13
+    assert {t["id"] for t in tpls if not t["is_premium"]} >= {"executive-gold", "capital", "monarch"}
     assert len([t for t in tpls if t["is_premium"]]) >= 10
     assert all({"id", "name", "style", "categories", "languages", "layout", "version", "is_active", "preview_url"} <= t.keys() for t in tpls)
 
@@ -166,3 +167,17 @@ def test_inline_photo_storage_for_free_hosting(client, user_headers, monkeypatch
     data["personal"]["photo"] = photo
     cv = client.post("/api/cvs", headers=user_headers, json={"template_id": "horizon", "data": data}).json()
     assert cv["data"]["personal"]["photo"] == photo
+
+
+def test_catalog_revision_applies_tiers_once(db):
+    from app.models import CvTemplate, SystemSetting
+    from app.services.catalog import sync_templates
+    db.get(SystemSetting, "catalog_rev").value = {"rev": 1}     # an older database
+    db.get(CvTemplate, "capital").is_premium = True
+    db.commit()
+    sync_templates(db)
+    assert db.get(CvTemplate, "capital").is_premium is False
+    db.get(CvTemplate, "capital").is_premium = True            # admin decides later: kept from now on
+    db.commit()
+    sync_templates(db)
+    assert db.get(CvTemplate, "capital").is_premium is True
