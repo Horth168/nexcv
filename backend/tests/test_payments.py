@@ -10,12 +10,12 @@ TG_USER = {"id": 7770001, "first_name": "Vanna", "language_code": "en", "allows_
 class FakePayWay:
     """Stands in for PayWay's HTTP API. `status` is what check-transaction returns."""
     def __init__(self):
-        self.status, self.amount, self.currency, self.calls = "PENDING", "3.00", "USD", []
+        self.status, self.amount, self.currency, self.calls = "PENDING", "1.99", "USD", []
 
     def __call__(self, path, body):
         self.calls.append((path, body))
         if path == payway.GENERATE:
-            assert body["hash"] and body["merchant_id"] == "ec000000" and body["amount"] == "3.00"
+            assert body["hash"] and body["merchant_id"] == "ec000000" and body["amount"] == "1.99"
             return {"status": {"code": "0"}, "qrString": "000201010212TESTQR", "qrImage": "", "abapay_deeplink": "abamobilebank://x"}
         code = {"APPROVED": 0, "PENDING": 2, "DECLINED": 3}[self.status]
         return {"status": {"code": "00"}, "data": {"payment_status_code": code, "payment_status": self.status,
@@ -45,7 +45,7 @@ def test_hash_matches_documented_recipe():
 
 def test_aba_pending_then_success_via_callback(client, user_headers, pw, db):
     p = _start(client, user_headers)
-    assert p["status"] == "pending" and p["qr_string"] == "000201010212TESTQR" and p["amount_minor"] == 300
+    assert p["status"] == "pending" and p["qr_string"] == "000201010212TESTQR" and p["amount_minor"] == 199
     assert client.get(f"/api/payments/{p['ref']}", headers=user_headers).json()["status"] == "pending"
     # second click reuses the same live order (no parallel orders)
     assert _start(client, user_headers)["ref"] == p["ref"]
@@ -83,7 +83,7 @@ def test_aba_wrong_amount_never_activates(client, user_headers, pw):
     p = _start(client, user_headers)
     pw.status, pw.amount = "APPROVED", "0.01"
     assert client.get(f"/api/payments/{p['ref']}", headers=user_headers).json()["status"] == "failed"
-    pw.amount, pw.currency = "3.00", "KHR"
+    pw.amount, pw.currency = "1.99", "KHR"
     assert client.get("/api/me", headers=user_headers).json()["premium"] is False
 
 

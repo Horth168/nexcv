@@ -4,7 +4,7 @@ Both providers grant the **same lifetime Premium** (`user_entitlements`), so pay
 A user who already has Premium cannot start a new payment, and a Stars payment that still arrives (race) is
 refunded automatically — nobody is charged twice.
 
-## ABA PayWay KHQR (website, USD $3 by default)
+## ABA PayWay KHQR (website, USD $1.99 by default)
 
 ### Flow
 1. User clicks **Pay with ABA KHQR** → `POST /api/payments/aba` creates a `pending` payment and calls PayWay
@@ -57,4 +57,4 @@ with your own account and refund it from the admin page.
 
 ## Prices
 Stored as integers: USD **cents** and whole **Stars**. Change them in Admin → Settings → pricing
-(`{"usd_cents": 300, "stars": 250}`); the change is audit-logged and applies to new orders only.
+(`{"usd_cents": 199, "stars": 250}`); the change is audit-logged and applies to new orders only.

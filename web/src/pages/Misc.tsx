@@ -6,7 +6,7 @@ import { Logo } from '../components/Logo'
 import { QualityReport } from '../components/QualityReport'
 import { TemplateGrid } from '../components/Templates'
 import { useExamples } from '../components/ExamplePicker'
-import { Badge, Button, Card, Field, Input, L, Notice, PageTitle, Select, Spinner, useGo } from '../components/ui'
+import { Badge, Button, Card, Field, Input, L, Notice, PageTitle, Select, Spinner, useGo, Toggle } from '../components/ui'
 import { fmtDate, fmtMoney, useT } from '../i18n'
 import { api, ApiError, errKey } from '../lib/api'
 import { useApp } from '../lib/app'
@@ -129,7 +129,7 @@ export function Account() {
       <h2 className="font-semibold text-navy">{t('acc.profile')}</h2>
       <Field label={t('auth.name')}><Input value={name} onChange={(e) => setName(e.target.value)} /></Field>
       {me.email ? <p className="text-sm text-slate-600">{t('auth.email')}: <b>{me.email}</b> {!me.email_verified && <span className="ml-2 text-amber-700">{t('acc.emailUnverified')} <button className="underline" onClick={() => run(() => api('/api/auth/resend-verification', { method: 'POST' }))}>{t('acc.resend')}</button></span>}</p> : null}
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={me.reminders_opt_in} onChange={(e) => run(() => api('/api/me', { method: 'PATCH', body: { reminders_opt_in: e.target.checked } }))} />{t('acc.reminders')}</label>
+      <label className="flex items-center gap-2 text-sm"><Toggle checked={me.reminders_opt_in} onChange={(e) => run(() => api('/api/me', { method: 'PATCH', body: { reminders_opt_in: e.target.checked } }))} />{t('acc.reminders')}</label>
       <Button onClick={() => run(() => api('/api/me', { method: 'PATCH', body: { name } }))}>{t('acc.saveProfile')}</Button>
     </Card>
     {!me.email && <Card className="space-y-3 p-5"><h2 className="font-semibold text-navy">{t('acc.addEmail')}</h2><p className="text-sm text-slate-600">{t('acc.addEmailHint')}</p>

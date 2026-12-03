@@ -15,32 +15,33 @@ export function PricingCards() {
   const { config, me } = useApp()
   const go = useGo()
   const [prompt, setPrompt] = useState(false)
-  const usd = config ? fmtMoney(config.pricing.usd_cents, 'USD') : '$3.00'
+  const usd = config ? fmtMoney(config.pricing.usd_cents, 'USD') : '$1.99'
   const stars = config?.pricing.stars ?? 250
   const tg = inTelegram()
   const buy = () => me ? go('/upgrade') : setPrompt(true)
   return <div className="grid gap-5 md:grid-cols-2">
-    <Card className="p-6">
-      <h3 className="text-lg font-bold text-navy">{t('price.free')}</h3>
-      <div className="mt-2 text-4xl font-extrabold text-navy">{t('price.freePrice')}</div>
+    <Card className="p-7">
+      <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">{t('price.free')}</h3>
+      <div className="mt-3 font-display text-6xl text-navy">{t('price.freePrice')}</div>
       <ul className="mt-5 space-y-2 text-sm text-slate-700">
         {(['price.f.freeTemplates', 'price.f.unlimitedEdit', 'price.f.freePdf', 'price.f.premiumTry', 'price.f.wmPdf'] as const).map((k) =>
           <li key={k} className="flex gap-2"><Check size={17} className="shrink-0 text-success" />{t(k)}</li>)}
       </ul>
       <Button variant="secondary" className="mt-6 w-full" onClick={() => go('/editor')}>{t('home.cta')}</Button>
     </Card>
-    <Card className="relative p-6 ring-2 ring-gold/60">
-      <span className="absolute -top-3 right-5 inline-flex items-center gap-1 rounded-full bg-navy px-3 py-1 text-xs font-semibold text-gold"><Crown size={13} />{t('price.once')}</span>
-      <h3 className="text-lg font-bold text-navy">{t('price.premium')}</h3>
-      <div className="mt-2 text-4xl font-extrabold text-navy">{tg ? `${stars} ⭐` : usd}</div>
-      <ul className="mt-5 space-y-2 text-sm text-slate-700">
+    <div className="ink relative overflow-hidden rounded-[20px] p-7 text-white shadow-float ring-1 ring-gold/40">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
+      <span className="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full border border-gold/50 px-3 py-1 text-xs font-semibold text-gold"><Crown size={13} />{t('price.once')}</span>
+      <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">{t('price.premium')}</h3>
+      <div className="mt-3 font-display text-6xl">{tg ? `${stars} ⭐` : usd}</div>
+      <ul className="mt-5 space-y-2 text-sm text-white/80">
         {(['price.f.allPremium', 'price.f.cleanPdf', 'price.f.lifetime', 'price.f.sync'] as const).map((k) =>
           <li key={k} className="flex gap-2"><Check size={17} className="shrink-0 text-gold" />{t(k)}</li>)}
       </ul>
       {me?.premium ? <Notice tone="green">{t('price.youArePremium')}</Notice> :
-        <Button variant="gold" className="mt-6 w-full" onClick={buy}>{tg ? <><Star size={16} />{t('price.buyStars')}</> : t('price.buyAba')}</Button>}
-      <p className="mt-3 text-xs text-slate-500">{tg ? t('price.starsNote') : t('pay.secure')}</p>
-    </Card>
+        <button onClick={buy} className="press mt-7 flex w-full items-center justify-center gap-2 rounded-[12px] bg-gold px-4 py-3 text-sm font-semibold text-[#101827] shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_12px_24px_-12px_rgba(199,166,106,.9)] hover:brightness-105">{tg ? <><Star size={16} />{t('price.buyStars')}</> : t('price.buyAba')}</button>}
+      <p className="mt-3 text-xs text-white/50">{tg ? t('price.starsNote') : t('pay.secure')}</p>
+    </div>
     <RegisterPrompt reason={prompt ? 'premium' : null} onClose={() => setPrompt(false)} />
   </div>
 }

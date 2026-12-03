@@ -13,9 +13,11 @@ export default {
         success: '#15966A',
       },
       fontFamily: {
-        sans: ['"Inter Variable"', '"Noto Sans Khmer Variable"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        sans: ['"Geist Variable"', '"Noto Sans Khmer Variable"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', '"Noto Sans Khmer Variable"', '"Noto Sans SC"', 'Georgia', 'serif'],
       },
-      boxShadow: { card: '0 1px 2px rgba(16,24,39,.06), 0 8px 24px rgba(16,24,39,.06)' },
+      boxShadow: { card: '0 1px 0 rgba(16,24,39,.04), 0 12px 32px -18px rgba(16,24,39,.22)', float: '0 30px 80px -30px rgba(16,24,39,.45)' },
+      borderRadius: { '4xl': '2rem' },
     },
   },
   plugins: [],

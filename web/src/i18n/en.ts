@@ -179,7 +179,7 @@ const en = {
   'faq.title': 'Frequently asked questions',
   'faq.q1': 'Is NexCV free?', 'faq.a1': 'Yes. Ten templates are completely free, including watermark-free PDF downloads. Premium templates can be tried for free; their PDFs include a watermark until you upgrade.',
   'faq.q2': 'Do I need to register?', 'faq.a2': 'No. You can create and download a CV as a guest. Your draft is stored on your device. Sign up free to save it permanently and sync with Telegram.',
-  'faq.q3': 'How much is Premium?', 'faq.a3': 'Premium is a one-time payment of $3 on the website (ABA KHQR) or a Telegram Stars price inside Telegram. No subscription.',
+  'faq.q3': 'How much is Premium?', 'faq.a3': 'Premium is a one-time payment of {price} on the website (ABA KHQR) or a Telegram Stars price inside Telegram. No subscription.',
   'faq.q4': 'Does it support Khmer and Chinese?', 'faq.a4': 'Yes. The app and the PDFs fully support Khmer, English and Chinese with properly embedded fonts.',
   'faq.q5': 'Is my data private?', 'faq.a5': 'Your CVs are private to you. Share links are optional, revocable and can be password protected. We never sell your data.',
   'faq.q6': 'Can I use NexCV in Telegram?', 'faq.a6': 'Yes. Open our Telegram bot and tap “Open NexCV”. Your account and CVs are the same on both.',

@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     TELEGRAM_INITDATA_MAX_AGE: int = 86400   # seconds
 
     # --- Payments ---
-    PREMIUM_PRICE_USD_CENTS: int = 300       # USD $3.00 default (admin can change in settings)
+    PREMIUM_PRICE_USD_CENTS: int = 199       # USD $1.99 default (admin can change in settings)
     PREMIUM_PRICE_STARS: int = 250           # Telegram Stars default (admin can change in settings)
     PAYWAY_MERCHANT_ID: str = ""
     PAYWAY_API_KEY: str = ""

@@ -1,9 +1,11 @@
 // FAQ, Terms (incl. refund policy), Privacy, Contact — all translated through the central dictionaries/settings.
-import { ReactNode } from 'react'
+import { ReactNode, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Plus } from 'lucide-react'
 import { Mail, Send } from 'lucide-react'
 import { Layout } from '../components/Layout'
-import { Card, PageTitle } from '../components/ui'
-import { useT } from '../i18n'
+import { Card, PageTitle, cx } from '../components/ui'
+import { fmtMoney, useT } from '../i18n'
 import { useApp } from '../lib/app'
 
 export function Faq() {
@@ -11,10 +13,21 @@ export function Faq() {
   const { config } = useApp()
   const custom = (config?.faq?.items || []) as { q: Record<string, string>; a: Record<string, string> }[]
   const items = custom.length ? custom.map((x) => [x.q[lang] || x.q.en, x.a[lang] || x.a.en]) :
-    [1, 2, 3, 4, 5, 6].map((n) => [t(`faq.q${n}` as any), t(`faq.a${n}` as any)])
-  return <div className="space-y-3">{items.map(([q, a]) => <details key={q} className="group rounded-xl bg-white p-4 shadow-card">
-    <summary className="cursor-pointer list-none font-semibold text-navy">{q}<span className="float-right text-slate-400 group-open:rotate-45">+</span></summary>
-    <p className="mt-2 text-slate-600">{a}</p></details>)}</div>
+    [1, 2, 3, 4, 5, 6].map((n) => [t(`faq.q${n}` as any), t(`faq.a${n}` as any, { price: config ? fmtMoney(config.pricing.usd_cents, 'USD') : '$1.99' })])
+  return <div className="divide-y divide-slate-200 border-y border-slate-200">{items.map(([q, a]) => <FaqItem key={q} q={q} a={a} />)}</div>
+}
+
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false)
+  return <div>
+    <button className="flex w-full items-center justify-between gap-4 py-5 text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
+      <span className="text-[17px] font-medium text-navy">{q}</span>
+      <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+        className={cx('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors', open ? 'border-brand bg-brand text-white' : 'border-slate-200 text-slate-500')}><Plus size={16} /></motion.span>
+    </button>
+    <AnimatePresence initial={false}>{open && <motion.div key="a" className="overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}><p className="max-w-2xl pb-5 text-slate-500">{a}</p></motion.div>}</AnimatePresence>
+  </div>
 }
 
 export function FaqPage() {

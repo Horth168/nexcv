@@ -180,7 +180,7 @@ const zh: Record<Key, string> = {
   'faq.title': '常见问题',
   'faq.q1': 'NexCV 免费吗？', 'faq.a1': '是的。十款模板完全免费，包括无水印 PDF 下载。高级模板可以免费试用，升级前导出的 PDF 带水印。',
   'faq.q2': '需要注册吗？', 'faq.a2': '不需要。你可以以访客身份创建和下载简历，草稿保存在你的设备上。免费注册即可永久保存并与 Telegram 同步。',
-  'faq.q3': '高级版多少钱？', 'faq.a3': '高级版在网站上一次性支付 $3（ABA KHQR），在 Telegram 内使用 Telegram Stars 价格支付。无需订阅。',
+  'faq.q3': '高级版多少钱？', 'faq.a3': '高级版在网站上一次性支付 {price}（ABA KHQR），在 Telegram 内使用 Telegram Stars 价格支付。无需订阅。',
   'faq.q4': '支持高棉语和中文吗？', 'faq.a4': '支持。应用和 PDF 完整支持高棉语、英语和中文，并正确嵌入字体。',
   'faq.q5': '我的数据安全吗？', 'faq.a5': '你的简历仅你可见。分享链接为可选项，可随时撤销并可设置密码。我们绝不出售你的数据。',
   'faq.q6': '可以在 Telegram 中使用 NexCV 吗？', 'faq.a6': '可以。打开我们的 Telegram 机器人并点击“打开 NexCV”。两边的账户和简历完全相同。',

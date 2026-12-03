@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Activity, BarChart3, CreditCard, FileClock, LayoutTemplate, Settings, Shield, Users, Webhook } from 'lucide-react'
 import { Layout } from '../components/Layout'
-import { Badge, Button, Card, Field, Input, Notice, Spinner, TextArea, cx } from '../components/ui'
+import { Badge, Button, Card, Field, Input, Notice, Spinner, TextArea, cx, Toggle } from '../components/ui'
 import { fmtDate, fmtMoney, useT } from '../i18n'
 import { api, errKey } from '../lib/api'
 import { useApp } from '../lib/app'
@@ -124,8 +124,8 @@ function Templates({ admin }: { admin: boolean }) {
   return <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">{list.map((x) => <Card key={x.id} className="overflow-hidden">
     <img src={x.preview_url} alt="" className="h-40 w-full object-cover object-top" />
     <div className="space-y-1.5 p-2 text-xs"><div className="font-semibold text-navy">{x.name} <span className="text-slate-400">v{x.version}</span></div>
-      <label className="flex items-center gap-1"><input type="checkbox" disabled={!admin} checked={x.is_premium} onChange={(e) => patch(x.id, { is_premium: e.target.checked })} />{t('tpl.premium')}</label>
-      <label className="flex items-center gap-1"><input type="checkbox" disabled={!admin} checked={x.is_active} onChange={(e) => patch(x.id, { is_active: e.target.checked })} />{t('admin.active')}</label>
+      <label className="flex items-center gap-1"><Toggle disabled={!admin} checked={x.is_premium} onChange={(e) => patch(x.id, { is_premium: e.target.checked })} />{t('tpl.premium')}</label>
+      <label className="flex items-center gap-1"><Toggle disabled={!admin} checked={x.is_active} onChange={(e) => patch(x.id, { is_active: e.target.checked })} />{t('admin.active')}</label>
       {admin && <label className="block cursor-pointer text-brand">{t('admin.uploadPreview')}<input type="file" accept="image/*" className="hidden" onChange={(e) => upload(x.id, e.target.files?.[0])} /></label>}
     </div></Card>)}</div>
 }

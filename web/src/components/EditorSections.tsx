@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useT } from '../i18n'
 import { api, errKey, isLoggedIn } from '../lib/api'
 import { CvData, Education, Experience, Item, Reference, SectionKey, Skill, newEducation, newExperience, newItem, newReference } from '../lib/cv'
-import { Button, Field, Input, Select, TextArea, cx } from './ui'
+import { Button, Field, Input, Select, TextArea, cx, Toggle } from './ui'
 
 type Upd = (fn: (d: CvData) => CvData) => void
 
@@ -124,7 +124,7 @@ function DateFields({ start, end, onStart, onEnd, current, onCurrent }: { start:
     <Field label={t('f.start')}><Input type="month" value={start} placeholder={t('ed.dateFormat')} onChange={(e) => onStart(e.target.value)} /></Field>
     <Field label={t('f.end')}>
       <Input type="month" value={end} disabled={current} placeholder={t('ed.dateFormat')} onChange={(e) => onEnd(e.target.value)} />
-      {onCurrent && <label className="mt-1.5 flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={!!current} onChange={(e) => onCurrent(e.target.checked)} />{t('ed.currentJob')}</label>}
+      {onCurrent && <label className="mt-1.5 flex items-center gap-2 text-xs text-slate-600"><Toggle checked={!!current} onChange={(e) => onCurrent(e.target.checked)} />{t('ed.currentJob')}</label>}
     </Field>
   </div>
 }
@@ -194,7 +194,7 @@ export function SkillsForm({ d, upd }: { d: CvData; upd: Upd }) {
   const { t } = useT()
   const s = d.skills
   return <>
-    <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={s.showLevels} onChange={(e) => upd((x) => ({ ...x, skills: { ...x.skills, showLevels: e.target.checked } }))} />{t('ed.showLevels')}</label>
+    <label className="flex items-center gap-2 text-sm text-slate-700"><Toggle checked={s.showLevels} onChange={(e) => upd((x) => ({ ...x, skills: { ...x.skills, showLevels: e.target.checked } }))} />{t('ed.showLevels')}</label>
     <SkillList label={t('f.technical')} items={s.technical} showLevels={s.showLevels} onChange={(v) => upd((x) => ({ ...x, skills: { ...x.skills, technical: v } }))} />
     <SkillList label={t('f.soft')} items={s.soft} showLevels={s.showLevels} onChange={(v) => upd((x) => ({ ...x, skills: { ...x.skills, soft: v } }))} />
   </>
@@ -230,7 +230,7 @@ export function ReferencesForm({ d, upd }: { d: CvData; upd: Upd }) {
   const { t } = useT()
   const set = (i: number, patch: Partial<Reference>) => upd((x) => ({ ...x, references: x.references.map((e, j) => j === i ? { ...e, ...patch } : e) }))
   return <>
-    <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={d.referencesOnRequest} onChange={(e) => upd((x) => ({ ...x, referencesOnRequest: e.target.checked }))} />{t('ed.refOnRequest')}</label>
+    <label className="flex items-center gap-2 text-sm text-slate-700"><Toggle checked={d.referencesOnRequest} onChange={(e) => upd((x) => ({ ...x, referencesOnRequest: e.target.checked }))} />{t('ed.refOnRequest')}</label>
     {!d.referencesOnRequest && <>
       {d.references.map((r, i) => <div key={r.id} className="rounded-lg border border-slate-200 p-3">
         <div className="mb-2 flex justify-end"><ListControls i={i} n={d.references.length} onMove={(dd) => upd((x) => ({ ...x, references: move(x.references, i, dd) }))} onRemove={() => upd((x) => ({ ...x, references: x.references.filter((_, j) => j !== i) }))} /></div>
