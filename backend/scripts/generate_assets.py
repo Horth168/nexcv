@@ -12,7 +12,7 @@ from PIL import Image  # noqa: E402
 
 from app.services import pdf  # noqa: E402
 from app.services.catalog import TEMPLATES  # noqa: E402
-from app.services.examples import sample_cv  # noqa: E402
+from app.services.examples import sample_cv, sample_photo  # noqa: E402
 from app.services.render import render_cv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,6 +64,7 @@ async def main() -> None:
     (PUB / "templates").mkdir(parents=True, exist_ok=True)
     for spec in TEMPLATES:
         data = sample_cv("en")
+        data["personal"]["photo"] = sample_photo()
         html = render_cv(data, spec["id"], "en", watermark=False, for_pdf=True)
         png = await pdf.html_to_png(html, width=794, height=1123)
         img = Image.open(io.BytesIO(png)).convert("RGB")

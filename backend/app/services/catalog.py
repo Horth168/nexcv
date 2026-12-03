@@ -68,6 +68,24 @@ TEMPLATES: list[dict] = [
                photo="square", bars=True)),
     T(id="pulse", name="Pulse", style="modern", premium=True, cats=["sales", "customer_service", "hospitality"],
       layout=T(family="creative", accent=GREEN, accent2=BLUE, heading="caps-rule", font="sans", photo="round", bars=True)),
+    # ------------------------------------------------------------------ PREMIUM signature collection (7)
+    T(id="meridian", name="Meridian", style="professional", premium=True, cats=["management", "marketing", "general"],
+      layout=T(family="ribbon", accent="#0F4C75", accent2="#081F33", sidebar="#0E3A57", sidebar_text="#F8FAFC", heading="plain",
+               font="sans", photo="round", icons=True)),
+    T(id="apex", name="Apex", style="modern", premium=True, cats=["marketing", "sales", "it"],
+      layout=T(family="stripe", accent=BLUE, sidebar="#E8EDF7", sidebar_text=NAVY, heading="plain", font="sans", photo="round")),
+    T(id="aurum", name="Aurum", style="executive", premium=True, cats=["administration", "management", "finance"],
+      layout=T(family="luxe", accent="#3A2E23", accent2="#C2B193", heading="plain", font="sans", photo="square")),
+    T(id="cobalt", name="Cobalt", style="corporate", premium=True, cats=["education", "administration", "customer_service"],
+      layout=T(family="bars", accent="#0B74C4", heading="plain", font="sans", photo="square", bars=True)),
+    T(id="monochrome", name="Monochrome", style="minimal", premium=True, cats=["sales", "marketing", "general"],
+      layout=T(family="editorial", accent="#111111", heading="plain", font="sans", photo="square")),
+    T(id="contour", name="Contour", style="international", premium=True, cats=["management", "international", "it"],
+      layout=T(family="curve", accent="#0F3460", accent2="#3B5B8C", sidebar="#0F3460", sidebar_text="#F8FAFC", heading="plain",
+               font="sans", photo="round", bars=True)),
+    T(id="lumen", name="Lumen", style="creative", premium=True, cats=["management", "education", "creative"],
+      layout=T(family="arc", accent="#6A60B5", band="#5B4F99", band_text="#FFFFFF", sidebar="#8F86D4", sidebar_text="#FFFFFF",
+               heading="plain", font="sans", photo="round")),
 ]
 
 TEMPLATE_VERSION = 1

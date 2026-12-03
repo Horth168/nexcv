@@ -1,6 +1,7 @@
 import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
@@ -21,7 +22,7 @@ export function L({ to, ...rest }: { to: string } & Omit<Parameters<typeof Link>
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'gold'; size?: 'sm' | 'md' | 'lg' }
 export function Button({ variant = 'primary', size = 'md', className, ...p }: BtnProps) {
-  return <button {...p} className={cx('inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+  return <button {...p} className={cx('press inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
     size === 'sm' && 'px-3 py-1.5 text-sm', size === 'md' && 'px-4 py-2.5 text-sm', size === 'lg' && 'px-6 py-3.5 text-base',
     variant === 'primary' && 'bg-brand text-white hover:bg-brand-600 shadow-sm',
     variant === 'secondary' && 'bg-white text-navy border border-slate-200 hover:border-slate-300 hover:bg-slate-50',
@@ -44,7 +45,7 @@ export const TextArea = (p: TextareaHTMLAttributes<HTMLTextAreaElement>) => <tex
 export const Select = (p: SelectHTMLAttributes<HTMLSelectElement>) => <select {...p} className={cx(inputCls, 'pr-8', p.className)} />
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('rounded-2xl border border-slate-200/80 bg-white shadow-card', className)}>{children}</div>
+  return <div className={cx('rounded-2xl border border-slate-200/80 bg-white shadow-card transition-shadow', className)}>{children}</div>
 }
 
 export function Badge({ children, tone = 'slate' }: { children: ReactNode; tone?: 'slate' | 'gold' | 'green' | 'blue' | 'red' }) {
@@ -62,19 +63,36 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
     if (!open) return
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', k); document.body.style.overflow = prev }
   }, [open, onClose])
-  if (!open) return null
-  return <div className="fixed inset-0 z-50 flex items-end justify-center bg-navy/50 p-0 sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal>
-    <div className={cx('max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl sm:rounded-2xl', wide ? 'sm:max-w-4xl' : 'sm:max-w-md')}
-      onClick={(e) => e.stopPropagation()}>
-      <div className="mb-3 flex items-start justify-between gap-4">
-        <h2 className="text-lg font-bold text-navy">{title}</h2>
-        <button onClick={onClose} className="rounded-lg p-1 text-slate-500 hover:bg-slate-100" aria-label="close"><X size={18} /></button>
-      </div>
-      {children}
-    </div>
-  </div>
+  const phone = typeof window !== 'undefined' && window.innerWidth < 640
+  return <AnimatePresence>
+    {open && <motion.div key="modal" className="fixed inset-0 z-50 flex items-end justify-center bg-navy/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      onClick={onClose} role="dialog" aria-modal initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }}
+      transition={{ duration: 0.2 }}>
+      <motion.div className={cx('max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl', wide ? 'sm:max-w-4xl' : 'sm:max-w-md')}
+        onClick={(e) => e.stopPropagation()}
+        initial={phone ? { y: '100%' } : { opacity: 0, scale: 0.96, y: 12 }}
+        animate={phone ? { y: 0 } : { opacity: 1, scale: 1, y: 0 }}
+        exit={phone ? { y: '100%', transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } } : { opacity: 0, scale: 0.97, y: 8, transition: { duration: 0.14 } }}
+        transition={{ type: 'spring', stiffness: 420, damping: 36 }}>
+        {phone && <div className="mx-auto -mt-2 mb-3 h-1.5 w-10 rounded-full bg-slate-200" />}
+        <div className="mb-3 flex items-start justify-between gap-4">
+          <h2 className="text-lg font-bold text-navy">{title}</h2>
+          <button onClick={onClose} className="press rounded-lg p-1 text-slate-500 hover:bg-slate-100" aria-label="close"><X size={18} /></button>
+        </div>
+        {children}
+      </motion.div>
+    </motion.div>}
+  </AnimatePresence>
+}
+
+/** Fade-and-rise when scrolled into view (once). Respects reduced motion through MotionConfig. */
+export function Reveal({ children, delay = 0, className, y = 18 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
+  return <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }}
+    transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}>{children}</motion.div>
 }
 
 export function Notice({ tone = 'blue', children }: { tone?: 'blue' | 'gold' | 'red' | 'green'; children: ReactNode }) {

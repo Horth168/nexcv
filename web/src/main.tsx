@@ -10,17 +10,23 @@ import App from './App'
 import { I18nProvider } from './i18n'
 import { AppProvider } from './lib/app'
 import { initTelegram } from './lib/telegram'
+import { ThemeProvider } from './lib/theme'
+import { MotionConfig } from 'motion/react'
 
 initTelegram()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <I18nProvider>
-        <AppProvider>
-          <App />
-        </AppProvider>
-      </I18nProvider>
+      <ThemeProvider>
+        <MotionConfig reducedMotion="user">
+          <I18nProvider>
+            <AppProvider>
+              <App />
+            </AppProvider>
+          </I18nProvider>
+        </MotionConfig>
+      </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>,
 )

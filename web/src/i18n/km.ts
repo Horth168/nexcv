@@ -205,6 +205,9 @@ const km: Record<Key, string> = {
   'tg.welcome': 'សូមស្វាគមន៍មកកាន់ NexCV', 'tg.signingIn': 'កំពុងចូលគណនីតាម Telegram…', 'tg.openInTelegram': 'បើកក្នុង Telegram',
   'tg.home': 'ទំព័រដើម', 'tg.support': 'ជំនួយ',
 
+  'theme.light': 'របៀបភ្លឺ', 'theme.dark': 'របៀបងងឹត', 'theme.system': 'តាមឧបករណ៍', 'theme.label': 'រូបរាង',
+  'home.statTemplates': 'គំរូ CV', 'home.statLangs': 'ភាសា', 'home.statPrice': 'Premium បង់តែម្តង', 'home.trust': 'ចាប់ផ្តើមឥតគិតថ្លៃ។ មិនចាំបាច់ចុះឈ្មោះ។ ទិន្នន័យរបស់អ្នកមានឯកជនភាព។',
+  'home.signature': 'បណ្តុំគំរូពិសេស', 'home.signatureSub': 'គំរូ Premium ថ្មីចំនួន ៧ — របារចំហៀងស្អាត ខ្សែបូ ខ្សែពេលវេលា និងប្លង់បែបទស្សនាវដ្តី។',
   'admin.title': 'ផ្ទាំងគ្រប់គ្រង NexCV', 'admin.overview': 'ទិដ្ឋភាពទូទៅ', 'admin.users': 'អ្នកប្រើប្រាស់', 'admin.payments': 'ការបង់ប្រាក់',
   'admin.templates': 'គំរូ', 'admin.settings': 'ការកំណត់', 'admin.webhooks': 'ព្រឹត្តិការណ៍ Webhook', 'admin.audit': 'កំណត់ហេតុសវនកម្ម',
   'admin.health': 'សុខភាពប្រព័ន្ធ', 'admin.analytics': 'ការវិភាគ', 'admin.totalUsers': 'អ្នកប្រើប្រាស់សរុប', 'admin.newUsers': 'អ្នកប្រើប្រាស់ថ្មី',

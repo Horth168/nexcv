@@ -205,6 +205,9 @@ const zh: Record<Key, string> = {
   'tg.welcome': '欢迎使用 NexCV', 'tg.signingIn': '正在通过 Telegram 登录…', 'tg.openInTelegram': '在 Telegram 中打开',
   'tg.home': '首页', 'tg.support': '支持',
 
+  'theme.light': '浅色模式', 'theme.dark': '深色模式', 'theme.system': '跟随设备', 'theme.label': '主题',
+  'home.statTemplates': '简历模板', 'home.statLangs': '种语言', 'home.statPrice': '一次性高级版', 'home.trust': '免费开始，无需注册，数据私密安全。',
+  'home.signature': '精选系列', 'home.signatureSub': '七款全新高级设计 — 优雅侧栏、丝带标题、时间轴与杂志风排版。',
   'admin.title': 'NexCV 管理后台', 'admin.overview': '概览', 'admin.users': '用户', 'admin.payments': '付款',
   'admin.templates': '模板', 'admin.settings': '设置', 'admin.webhooks': 'Webhook 事件', 'admin.audit': '审计日志',
   'admin.health': '系统状态', 'admin.analytics': '数据分析', 'admin.totalUsers': '用户总数', 'admin.newUsers': '新用户',

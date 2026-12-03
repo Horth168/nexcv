@@ -1,5 +1,6 @@
 import { ReactNode, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ChevronDown, GripVertical, ImagePlus, Plus, Trash2 } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useT } from '../i18n'
 import { api, errKey, isLoggedIn } from '../lib/api'
 import { CvData, Education, Experience, Item, Reference, SectionKey, Skill, newEducation, newExperience, newItem, newReference } from '../lib/cv'
@@ -8,12 +9,17 @@ import { Button, Field, Input, Select, TextArea, cx } from './ui'
 type Upd = (fn: (d: CvData) => CvData) => void
 
 export function Section({ title, children, open, onToggle, badge }: { title: ReactNode; children: ReactNode; open: boolean; onToggle: () => void; badge?: ReactNode }) {
-  return <div className="rounded-xl border border-slate-200 bg-white">
+  return <div className={cx('rounded-xl border bg-white transition-[border-color,box-shadow] duration-300', open ? 'border-brand/40 shadow-card' : 'border-slate-200')}>
     <button className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left" onClick={onToggle} aria-expanded={open}>
       <span className="font-semibold text-navy">{title}</span>
-      <span className="flex items-center gap-2">{badge}<ChevronDown size={18} className={cx('text-slate-400 transition', open && 'rotate-180')} /></span>
+      <span className="flex items-center gap-2">{badge}<motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ type: 'spring', stiffness: 400, damping: 28 }} className="flex"><ChevronDown size={18} className="text-slate-400" /></motion.span></span>
     </button>
-    {open && <div className="space-y-3 border-t border-slate-100 px-4 py-4">{children}</div>}
+    <AnimatePresence initial={false}>
+      {open && <motion.div key="body" className="overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
+        exit={{ height: 0, opacity: 0 }} transition={{ height: { duration: 0.32, ease: [0.16, 1, 0.3, 1] }, opacity: { duration: 0.2 } }}>
+        <div className="space-y-3 border-t border-slate-100 px-4 py-4">{children}</div>
+      </motion.div>}
+    </AnimatePresence>
   </div>
 }
 

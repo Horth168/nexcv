@@ -10,6 +10,10 @@
 {% set ats = fam == 'ats' %}
 {% macro icon(kind) %}{% if not ats %}<svg viewBox="0 0 24 24">{% if kind == 'phone' %}<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>{% elif kind == 'mail' %}<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>{% elif kind == 'pin' %}<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>{% else %}<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>{% endif %}</svg>{% endif %}{% endmacro %}
 
+{% macro hicon(key) %}<svg class="hico" viewBox="0 0 24 24">{% if key == 'summary' %}<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>{% elif key == 'education' %}<path d="M12 3 1 9l11 6 9-4.9V17h2V9z"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/>{% elif key in ('experience', 'projects') %}<path d="M9 4h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h6V6H9z"/><path d="M2 15h8v2h4v-2h8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>{% elif key == 'contact' %}<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>{% elif key == 'languages' %}<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/>{% elif key == 'references' %}<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5zm15-5c2.8 0 5 1.4 5 4v1h-4c0-2-.8-3.7-2.3-4.9z"/>{% elif key == 'hobbies' or key == 'volunteer' %}<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>{% else %}<path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/>{% endif %}</svg>{% endmacro %}
+
+{% macro h2(key) %}<h2 class="h-{{ key }}">{% if L.icons %}{{ hicon(key) }}{% endif %}<span>{{ t('sec.' ~ key) }}</span></h2>{% endmacro %}
+
 {% macro contact() %}
 {% set loc = [p.address, p.city, p.country] | select | join(', ') %}
 <div class="contact">
@@ -40,7 +44,7 @@
 
 {% macro items_section(key, items) %}
 {% if items %}
-<section><h2>{{ t('sec.' ~ key) }}</h2>
+<section>{{ h2(key) }}
 {% for it in items %}
 <div class="entry">
   <div class="entry-head"><div><span class="entry-title">{{ it.name }}</span>{% if it.org %}<span class="entry-sub"> · {{ it.org }}</span>{% endif %}</div>
@@ -55,9 +59,9 @@
 
 {% macro section(key) %}
 {% if key == 'summary' and cv.summary.text %}
-<section><h2>{{ t('sec.summary') }}</h2><p>{{ cv.summary.text }}</p></section>
+<section>{{ h2('summary') }}<p>{{ cv.summary.text }}</p></section>
 {% elif key == 'experience' and cv.experience %}
-<section><h2>{{ t('sec.experience') }}</h2>
+<section>{{ h2('experience') }}
 {% for e in cv.experience %}
 <div class="entry">
   <div class="entry-head"><div><span class="entry-title">{{ e.jobTitle }}</span>{% if e.company %}<span class="entry-sub"> · {{ e.company }}</span>{% endif %}{% if e.location %}<span class="entry-sub">, {{ e.location }}</span>{% endif %}</div>
@@ -68,7 +72,7 @@
 {% endfor %}
 </section>
 {% elif key == 'education' and cv.education %}
-<section><h2>{{ t('sec.education') }}</h2>
+<section>{{ h2('education') }}
 {% for e in cv.education %}
 <div class="entry">
   <div class="entry-head"><div><span class="entry-title">{{ [e.degree, e.major] | select | join(', ') or e.school }}</span></div><span class="entry-date">{{ dr(e.start, e.end) }}</span></div>
@@ -78,16 +82,16 @@
 {% endfor %}
 </section>
 {% elif key == 'skills' and (cv.skills.technical or cv.skills.soft) %}
-<section><h2>{{ t('sec.skills') }}</h2>
+<section>{{ h2('skills') }}
   {{ skill_list(cv.skills.technical) }}
   {% if cv.skills.soft %}{{ skill_list(cv.skills.soft, label=(' ' if cv.skills.technical else None)) }}{% endif %}
 </section>
 {% elif key == 'languages' and cv.skills.languages %}
-<section><h2>{{ t('sec.languages') }}</h2>{{ skill_list(cv.skills.languages) }}</section>
+<section>{{ h2('languages') }}{{ skill_list(cv.skills.languages) }}</section>
 {% elif key in ('certifications', 'awards', 'projects', 'volunteer') %}
 {{ items_section(key, cv[key]) }}
 {% elif key == 'references' and (cv.references or cv.referencesOnRequest) %}
-<section><h2>{{ t('sec.references') }}</h2>
+<section>{{ h2('references') }}
 {% if cv.referencesOnRequest or not cv.references %}<p>{{ t('cv.references_on_request') }}</p>{% else %}
 {% for r in cv.references %}<div class="entry"><div class="entry-title">{{ r.name }}</div>
   <div class="entry-sub">{{ [r.position, r.company] | select | join(', ') }}</div>
@@ -95,17 +99,58 @@
 {% endif %}
 </section>
 {% elif key == 'hobbies' and cv.hobbies %}
-<section><h2>{{ t('sec.hobbies') }}</h2>{% if ats %}<p>{{ cv.hobbies | join(' · ') }}</p>{% else %}<div class="chips">{% for h in cv.hobbies %}<span class="chip">{{ h }}</span>{% endfor %}</div>{% endif %}</section>
+<section>{{ h2('hobbies') }}{% if ats %}<p>{{ cv.hobbies | join(' · ') }}</p>{% else %}<div class="chips">{% for h in cv.hobbies %}<span class="chip">{{ h }}</span>{% endfor %}</div>{% endif %}</section>
 {% endif %}
 {% endmacro %}
 
 <body class="{{ fam }} tpl-{{ tid }}">
 {% if watermark %}<div class="wm"><span>{{ watermark_text }}</span></div><div class="wm-foot">{{ watermark_text }}</div>{% endif %}
 <div class="page">
-{% if fam in ('sidebar-left', 'sidebar-right') %}
+{% set np = (p.fullName or '').rsplit(' ', 1) %}{% set first = np[0] %}{% set last = np[1] if np | length > 1 else '' %}
+{% if fam in ('ribbon', 'stripe', 'curve') %}
+  <div class="grid">
+    <aside class="side">{{ photo() }}<section>{{ h2('contact') }}{{ contact() }}</section>{% for k in side %}{{ section(k) }}{% endfor %}</aside>
+    <main class="main{% if fam == 'curve' %} tl{% endif %}">
+      <header class="namebox"><h1>{{ p.fullName }}</h1>{% if p.title %}<div class="title">{{ p.title }}</div>{% endif %}</header>
+      {% for k in main %}{{ section(k) }}{% endfor %}
+    </main>
+  </div>
+  {% if fam == 'stripe' %}<div class="deco d-tl"></div><div class="deco d-tr"></div>{% endif %}
+{% elif fam == 'arc' %}
+  <header class="arc-band">{{ photo() }}<div><h1><span class="thin">{{ first }}</span> {{ last }}</h1>{% if p.title %}<div class="title">{{ p.title }}</div>{% endif %}</div></header>
+  <div class="grid">
+    <aside class="side"><section>{{ h2('contact') }}{{ contact() }}</section>{% for k in side %}{{ section(k) }}{% endfor %}</aside>
+    <main class="main tl-dates">{% for k in main %}{{ section(k) }}{% endfor %}</main>
+  </div>
+{% elif fam == 'luxe' %}
+  <div class="luxe-panel"></div>
+  <div class="cols2">
+    <div class="left">
+      <h1 class="big">{{ first }}{% if last %}<br>{{ last }}{% endif %}</h1>
+      {% for k in side %}{{ section(k) }}{% endfor %}
+      {% if p.title %}<div class="jobtitle">{{ p.title }}</div>{% endif %}
+      <div class="cbox">{{ contact() }}</div>
+      {{ photo() }}
+    </div>
+    <div class="right">{% for k in main %}{{ section(k) }}{% endfor %}</div>
+  </div>
+{% elif fam == 'bars' %}
+  <div class="blob b-l"></div><div class="blob b-r"></div>
+  <div class="pad">
+    <header class="bars-head"><div><h1>{{ first }}{% if last %}<br>{{ last }}{% endif %}</h1>{% if p.title %}<div class="title">{{ p.title }}</div>{% endif %}<hr>{{ contact() }}</div>{{ photo() }}</header>
+    <div class="cols2"><div class="left">{% for k in side %}{{ section(k) }}{% endfor %}</div><div class="right">{% for k in main %}{{ section(k) }}{% endfor %}</div></div>
+  </div>
+{% elif fam == 'editorial' %}
+  <div class="ed-block b1"></div><div class="ed-block b2"></div>
+  <div class="pad">
+    <header class="ed-head"><div><h1>{{ first }}{% if last %}<br>{{ last }}{% endif %}</h1>{% if p.title %}<div class="title">{{ p.title }}</div>{% endif %}
+      <div class="ed-contact">{{ [[p.address, p.city, p.country] | select | join(', '), p.phone, p.email, p.website or p.linkedin] | select | join('  |  ') }}</div></div>{{ photo() }}</header>
+    <div class="cols2"><div class="left">{% for k in side %}{{ section(k) }}{% endfor %}</div><div class="right">{% for k in main %}{{ section(k) }}{% endfor %}</div></div>
+  </div>
+{% elif fam in ('sidebar-left', 'sidebar-right') %}
   <div class="side-bg"></div>
   <div class="grid">
-    {% set sidebar %}<aside class="side">{{ photo() }}<section><h2>{{ t('sec.contact') }}</h2>{{ contact() }}</section>{% for k in side %}{{ section(k) }}{% endfor %}</aside>{% endset %}
+    {% set sidebar %}<aside class="side">{{ photo() }}<section>{{ h2('contact') }}{{ contact() }}</section>{% for k in side %}{{ section(k) }}{% endfor %}</aside>{% endset %}
     {% if fam == 'sidebar-left' %}{{ sidebar }}{% endif %}
     <main class="main"><h1>{{ p.fullName }}</h1>{% if p.title %}<div class="title">{{ p.title }}</div>{% endif %}
       {% for k in main %}{{ section(k) }}{% endfor %}</main>

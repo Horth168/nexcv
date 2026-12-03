@@ -189,3 +189,24 @@ def sample_cv(lang: str = "en", *, long: bool = False) -> dict:
         "hobbies": ["Photography", "Travel"] if lang == "en" else (["ថតរូប", "ធ្វើដំណើរ"] if lang == "km" else ["摄影", "旅行"]),
         "sections": ["summary", "experience", "education", "skills", "languages", "certifications", "hobbies"],
     }
+
+
+def sample_photo() -> str:
+    """A neutral illustrated avatar (not a real person) used only in template previews."""
+    import base64
+    import io
+
+    from PIL import Image, ImageDraw
+    size = 400
+    img = Image.new("RGB", (size, size), "#DCE3EE")
+    d = ImageDraw.Draw(img)
+    for y in range(size):   # soft vertical gradient
+        c = int(232 - 30 * y / size)
+        d.line([(0, y), (size, y)], fill=(c - 12, c - 4, c + 8))
+    d.ellipse([60, 250, 340, 520], fill="#334155")          # shoulders
+    d.polygon([(200, 300), (165, 250), (235, 250)], fill="#F1F5F9")   # collar
+    d.ellipse([130, 85, 270, 245], fill="#E7C3A4")           # face
+    d.pieslice([122, 70, 278, 210], 180, 360, fill="#2B2B33")  # hair
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=85)
+    return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()

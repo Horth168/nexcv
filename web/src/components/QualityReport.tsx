@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AlertCircle, CheckCircle2, Info, XCircle } from 'lucide-react'
+import { motion } from 'motion/react'
 import { api } from '../lib/api'
 import { track } from '../lib/analytics'
 import { useT } from '../i18n'
@@ -23,7 +24,8 @@ export function QualityReport({ data, language }: { data: unknown; language: str
     <div className="flex items-center gap-5">
       <div className="relative h-24 w-24 shrink-0">
         <svg viewBox="0 0 36 36" className="h-24 w-24 -rotate-90"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#E2E8F0" strokeWidth="3" />
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray={`${r.score} 100`} strokeLinecap="round" className={color} /></svg>
+          <motion.circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className={color} pathLength={100}
+            strokeDasharray="100 100" initial={{ strokeDashoffset: 100 }} animate={{ strokeDashoffset: 100 - r.score }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }} /></svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center"><span className={cx('text-2xl font-bold', color)}>{r.score}</span><span className="text-[10px] text-slate-500">/ 100</span></div>
       </div>
       <div><div className="text-sm text-slate-500">{t('ql.score')}</div><div className={cx('text-xl font-bold', color)}>{t(`ql.band.${r.band}` as any)}</div>
@@ -32,7 +34,7 @@ export function QualityReport({ data, language }: { data: unknown; language: str
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {Object.entries(r.sections).map(([k, v]) => <div key={k} className="rounded-lg bg-slate-50 p-2.5">
         <div className="flex justify-between text-xs"><span className="font-medium text-slate-700">{t(`ql.sec.${k}` as any)}</span><span className="text-slate-500">{v.score}/{v.max}</span></div>
-        <div className="mt-1.5 h-1.5 rounded bg-slate-200"><div className="h-1.5 rounded bg-brand" style={{ width: `${(100 * v.score) / v.max}%` }} /></div>
+        <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-slate-200"><motion.div className="h-1.5 rounded bg-brand" initial={{ width: 0 }} animate={{ width: `${(100 * v.score) / v.max}%` }} transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }} /></div>
       </div>)}
     </div>
     {r.strengths.length > 0 && <div>

@@ -204,6 +204,9 @@ const en = {
   'tg.welcome': 'Welcome to NexCV', 'tg.signingIn': 'Signing you in with Telegram…', 'tg.openInTelegram': 'Open in Telegram',
   'tg.home': 'Home', 'tg.support': 'Support',
 
+  'theme.light': 'Light mode', 'theme.dark': 'Dark mode', 'theme.system': 'Match device', 'theme.label': 'Theme',
+  'home.statTemplates': 'CV templates', 'home.statLangs': 'Languages', 'home.statPrice': 'One-time Premium', 'home.trust': 'Free to start. No sign-up. Your data stays private.',
+  'home.signature': 'Signature collection', 'home.signatureSub': 'Seven new premium designs — elegant sidebars, ribbons, timelines and editorial layouts.',
   'admin.title': 'NexCV Admin', 'admin.overview': 'Overview', 'admin.users': 'Users', 'admin.payments': 'Payments',
   'admin.templates': 'Templates', 'admin.settings': 'Settings', 'admin.webhooks': 'Webhook events', 'admin.audit': 'Audit log',
   'admin.health': 'System health', 'admin.analytics': 'Analytics', 'admin.totalUsers': 'Total users', 'admin.newUsers': 'New users',

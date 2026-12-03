@@ -22,6 +22,17 @@ _env = Environment(loader=FileSystemLoader(TPL_DIR), autoescape=select_autoescap
 SPEC = {tpl["id"]: tpl for tpl in TEMPLATES}
 SIDEBAR_KEYS = {"skills", "languages", "certifications", "hobbies", "references"}
 SIDEBAR_FAMILIES = {"sidebar-left", "sidebar-right"}
+# Premium two-column families: which sections go in the secondary column
+SIDE_BY_FAMILY = {
+    "sidebar-left": SIDEBAR_KEYS, "sidebar-right": SIDEBAR_KEYS,
+    "ribbon": {"skills", "languages", "references", "hobbies"},
+    "stripe": {"skills", "languages", "hobbies", "certifications"},
+    "curve": {"skills", "languages", "hobbies", "certifications"},
+    "arc": {"skills", "languages", "hobbies", "certifications"},
+    "luxe": {"skills", "languages", "hobbies"},
+    "bars": {"experience", "projects", "volunteer"},
+    "editorial": {"education", "skills", "languages", "certifications", "hobbies", "awards"},
+}
 
 MONTHS = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -92,9 +103,10 @@ def render_cv(data: dict, template_id: str, lang: str, *, watermark: bool, for_p
     layout = spec["layout"]
     cv["personal"]["photo"] = _photo(cv["personal"]["photo"], photo_owner) if layout.get("photo") != "none" else ""
     sections = cv["sections"]
-    if layout["family"] in SIDEBAR_FAMILIES:
-        side = [s for s in sections if s in SIDEBAR_KEYS]
-        main = [s for s in sections if s not in SIDEBAR_KEYS]
+    if layout["family"] in SIDE_BY_FAMILY:
+        keys = SIDE_BY_FAMILY[layout["family"]]
+        side = [s for s in sections if s in keys]
+        main = [s for s in sections if s not in keys]
     else:
         side, main = [], sections
     return _env.get_template("cv.html.j2").render(

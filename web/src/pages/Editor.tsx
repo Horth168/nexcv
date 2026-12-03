@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, CheckCircle2, Circle, CloudOff, Crown, Download, Eye, FileCheck2, LayoutTemplate, Lightbulb, Loader2, Pencil,
   Redo2, Share2, Sparkles, Undo2 } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Layout } from '../components/Layout'
 import { Preview } from '../components/Preview'
 import { QualityReport } from '../components/QualityReport'
@@ -28,8 +29,12 @@ export function SaveBadge({ status }: { status: SaveStatus }) {
   }
   const [label, Icon, cls] = map[status]
   if (!label) return null
-  return <span className={cx('inline-flex items-center gap-1 text-xs font-medium', cls)} role="status">
-    <Icon size={14} className={status === 'saving' ? 'animate-spin' : ''} /><span className="hidden sm:inline">{label}</span></span>
+  return <span className="relative inline-flex min-w-[1.5rem] items-center" role="status" aria-live="polite">
+    <AnimatePresence mode="popLayout" initial={false}>
+      <motion.span key={status} className={cx('inline-flex items-center gap-1 text-xs font-medium', cls)}
+        initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
+        <Icon size={14} className={status === 'saving' ? 'animate-spin' : ''} /><span className="hidden sm:inline">{label}</span></motion.span>
+    </AnimatePresence></span>
 }
 
 export default function Editor() {
@@ -124,9 +129,10 @@ export default function Editor() {
         <div className={cx('space-y-3', mobileView === 'preview' && 'hidden lg:block')}>
           {comp && <div className="rounded-xl bg-white p-4 shadow-card">
             <div className="flex items-center justify-between text-sm"><span className="font-semibold text-navy">{t('ed.completion')}</span><span className="font-bold text-brand">{comp.percent}%</span></div>
-            <div className="mt-2 h-2 rounded bg-slate-100"><div className="h-2 rounded bg-brand transition-all" style={{ width: `${comp.percent}%` }} /></div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><motion.div className="h-2 rounded-full bg-gradient-to-r from-brand to-[#7FA4F5]" initial={false}
+              animate={{ width: `${comp.percent}%` }} transition={{ type: 'spring', stiffness: 120, damping: 20 }} /></div>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">{Object.entries(comp.items).map(([k, ok]) => <span key={k} className={cx('inline-flex items-center gap-1 text-xs', ok ? 'text-success' : 'text-slate-500')}>
-              {ok ? <CheckCircle2 size={13} /> : <Circle size={13} />}{k === 'personal' ? t('sec.personal') : t(`ql.sec.${k}` as any)}</span>)}</div>
+              <motion.span key={String(ok)} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 600, damping: 18 }} className="flex">{ok ? <CheckCircle2 size={13} /> : <Circle size={13} />}</motion.span>{k === 'personal' ? t('sec.personal') : t(`ql.sec.${k}` as any)}</span>)}</div>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button size="sm" variant="ghost" onClick={() => setModal('examples')}><Sparkles size={15} className="text-gold" />{t('ed.loadExample')}</Button>
             </div>

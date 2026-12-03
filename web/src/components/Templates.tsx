@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, Crown } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { api } from '../lib/api'
 import { useT } from '../i18n'
 import { Badge, Select, cx } from './ui'
@@ -8,6 +9,8 @@ export type Template = { id: string; name: string; style: string; categories: st
   layout: Record<string, any>; version: number; is_active: boolean; preview_url: string }
 
 let cache: Template[] | null = null
+const PREVIEW_V = "2026-12"   // bump when preview images are regenerated (cache busting)
+export const previewSrc = (t: Template) => t.preview_url.startsWith("/") ? `${t.preview_url}?v=${PREVIEW_V}` : t.preview_url
 export function useTemplates() {
   const [list, setList] = useState<Template[]>(cache || [])
   useEffect(() => { if (!cache) api<Template[]>('/api/templates', { auth: false }).then((l) => { cache = l; setList(l) }).catch(() => {}) }, [])
@@ -26,8 +29,9 @@ export function TemplateGrid({ selected, onPick, compact = false }: { selected?:
   return <div>
     <div className="mb-4 flex flex-wrap items-center gap-2">
       {(['all', 'free', 'premium'] as const).map((k) => <button key={k} onClick={() => setTier(k)}
-        className={cx('rounded-full px-3.5 py-1.5 text-sm font-medium', tier === k ? 'bg-navy text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50')}>
-        {k === 'all' ? t('tpl.all') : k === 'free' ? t('tpl.free') : t('tpl.premium')}</button>)}
+        className={cx('press relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors', tier === k ? 'text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50')}>
+        {tier === k && <motion.span layoutId={`tier-${compact ? 'm' : 'p'}`} className="absolute inset-0 -z-0 rounded-full bg-brand" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+        <span className="relative">{k === 'all' ? t('tpl.all') : k === 'free' ? t('tpl.free') : t('tpl.premium')}</span></button>)}
       <Select className="!w-auto" value={style} onChange={(e) => setStyle(e.target.value)} aria-label={t('tpl.allStyles')}>
         <option value="">{t('tpl.allStyles')}</option>{styles.map((s) => <option key={s} value={s}>{t(`style.${s}` as any)}</option>)}
       </Select>
@@ -36,17 +40,23 @@ export function TemplateGrid({ selected, onPick, compact = false }: { selected?:
       </Select>
     </div>
     <div className={cx('grid gap-4', compact ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4')}>
-      {shown.map((x) => <TemplateCard key={x.id} tpl={x} selected={selected === x.id} onPick={() => onPick(x)} />)}
+      <AnimatePresence mode="popLayout" initial={false}>
+        {shown.map((x, i) => <motion.div key={x.id} layout initial={{ opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.15 } }} transition={{ type: 'spring', stiffness: 380, damping: 32, delay: Math.min(i, 12) * 0.025 }}>
+          <TemplateCard tpl={x} selected={selected === x.id} onPick={() => onPick(x)} />
+        </motion.div>)}
+      </AnimatePresence>
     </div>
   </div>
 }
 
 export function TemplateCard({ tpl, selected, onPick }: { tpl: Template; selected?: boolean; onPick: () => void }) {
   const { t } = useT()
-  return <button onClick={onPick} className={cx('group overflow-hidden rounded-xl bg-white text-left shadow-card ring-1 transition hover:-translate-y-0.5 hover:shadow-lg',
+  return <button onClick={onPick} className={cx('lift group block w-full overflow-hidden rounded-xl bg-white text-left shadow-card ring-1',
     selected ? 'ring-2 ring-brand' : 'ring-slate-200')}>
     <div className="relative aspect-[210/297] overflow-hidden bg-slate-100">
-      <img src={tpl.preview_url} alt={tpl.name} loading="lazy" className="h-full w-full object-cover object-top" />
+      <img src={previewSrc(tpl)} alt={tpl.name} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center bg-gradient-to-t from-navy/80 to-transparent pb-3 pt-8 text-xs font-semibold text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">{t('tpl.use')}</span>
       {tpl.is_premium && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-navy/90 px-2 py-0.5 text-[11px] font-semibold text-gold"><Crown size={12} />{t('tpl.premium')}</span>}
       {selected && <span className="absolute left-2 top-2 rounded-full bg-brand p-1 text-white"><Check size={14} /></span>}
     </div>
