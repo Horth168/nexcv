@@ -64,7 +64,7 @@ def test_watermark_rules(client, user_headers, db):
 
 
 def test_watermark_cannot_be_bypassed_from_frontend(client):
-    r, _ = _pdf(client, template_id="executive-gold", language="km", data=sample_cv("km") | {"premium": True, "watermark": False})
+    r, _ = _pdf(client, template_id="lumen", language="km", data=sample_cv("km") | {"premium": True, "watermark": False})
     assert r.headers["x-watermarked"] == "1"
 
 

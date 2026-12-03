@@ -185,9 +185,6 @@ function AuthShowcase() {
       <motion.div className="float absolute -left-[92px] -top-6 flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-xs text-white backdrop-blur-md"
         style={{ translateZ: 90, zIndex: 10, animationDelay: '-1s' }} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1, duration: 0.7 }}>
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-success/90 font-bold">92</span>{t('ql.score')}</motion.div>
-      <motion.div className="float absolute -right-[92px] -top-7 flex whitespace-nowrap items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md"
-        style={{ translateZ: 140, zIndex: 10, animationDelay: '-3s' }} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.3, duration: 0.7 }}>
-        <Check size={13} className="text-success" />Telegram</motion.div>
       <motion.div className="float absolute -bottom-12 left-1/2 flex -translate-x-1/2 gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md"
         style={{ translateZ: 70, zIndex: 10, animationDelay: '-5s' }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 0.7 }}>
         {['ខ្មែរ', 'EN', '中文'].map((l) => <span key={l} className="rounded-full bg-white/15 px-2 py-0.5">{l}</span>)}</motion.div>
