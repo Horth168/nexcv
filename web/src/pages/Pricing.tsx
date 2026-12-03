@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { QRCodeSVG } from 'qrcode.react'
+import { KhqrCard } from '../components/KhqrCard'
 import { Check, CheckCircle2, Crown, Loader2, ShieldCheck, Star } from 'lucide-react'
 import { Layout } from '../components/Layout'
 import { RegisterPrompt } from '../components/Prompts'
@@ -22,7 +22,7 @@ export function PricingCards() {
   return <div className="grid gap-5 md:grid-cols-2">
     <Card className="p-7">
       <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">{t('price.free')}</h3>
-      <div className="mt-3 font-display text-6xl text-navy">{t('price.freePrice')}</div>
+      <div className="num mt-3 font-display text-5xl text-navy">{t('price.freePrice')}</div>
       <ul className="mt-5 space-y-2 text-sm text-slate-700">
         {(['price.f.freeTemplates', 'price.f.unlimitedEdit', 'price.f.freePdf', 'price.f.premiumTry', 'price.f.wmPdf'] as const).map((k) =>
           <li key={k} className="flex gap-2"><Check size={17} className="shrink-0 text-success" />{t(k)}</li>)}
@@ -33,7 +33,7 @@ export function PricingCards() {
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl" />
       <span className="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full border border-gold/50 px-3 py-1 text-xs font-semibold text-gold"><Crown size={13} />{t('price.once')}</span>
       <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">{t('price.premium')}</h3>
-      <div className="mt-3 font-display text-6xl">{tg ? `${stars} ⭐` : usd}</div>
+      <div className="num mt-3 font-display text-5xl">{tg ? `${stars} ⭐` : usd}</div>
       <ul className="mt-5 space-y-2 text-sm text-white/80">
         {(['price.f.allPremium', 'price.f.cleanPdf', 'price.f.lifetime', 'price.f.sync'] as const).map((k) =>
           <li key={k} className="flex gap-2"><Check size={17} className="shrink-0 text-gold" />{t(k)}</li>)}
@@ -116,15 +116,11 @@ export function Upgrade() {
       {err && <div className="mt-4"><Notice tone="red">{err}</Notice></div>}
       {!pay && !err && <div className="flex justify-center p-10"><Spinner /></div>}
       {pay && <div className="mt-5 text-center">
-        <div className="mx-auto w-fit rounded-2xl border-4 border-[#E1232E] bg-white p-3">
-          <div className="mb-2 rounded bg-[#E1232E] py-1 text-sm font-bold tracking-widest text-white">KHQR</div>
-          {pay.status === 'pending' ? <QRCodeSVG value={pay.qr_string} size={220} level="M" /> : <div className="flex h-[220px] w-[220px] items-center justify-center text-slate-400">—</div>}
-        </div>
-        <div className="mt-3 text-sm text-slate-600">{t('pay.amount')}: <b className="text-navy">{fmtMoney(pay.amount_minor, pay.currency)}</b></div>
+        <KhqrCard qr={pay.qr_string} merchant="NexCV" amount={pay.currency === 'USD' ? (pay.amount_minor / 100).toFixed(2) : String(pay.amount_minor)}
+          currency={pay.currency} expiresAt={pay.expires_at} active={pay.status === 'pending'} expiresLabel={(mmss) => t('pay.expiresIn', { time: mmss })} />
         {pay.status === 'pending' && <>
           {pay.deeplink && <a href={pay.deeplink} className="mt-3 inline-block"><Button variant="secondary">{t('pay.openAba')}</Button></a>}
           <p className="mt-3 flex items-center justify-center gap-2 text-sm text-slate-500"><Loader2 size={15} className="animate-spin" />{t('pay.waiting')}</p>
-          <p className="text-xs text-slate-400">{t('pay.expires', { time: new Date(pay.expires_at).toLocaleTimeString() })}</p>
           {import.meta.env.DEV && pay.qr_string.startsWith('DEV-') && <Button size="sm" variant="ghost" className="mt-2" onClick={() => api<Pay>(`/api/payments/${pay.ref}/dev-simulate-paid`, { method: 'POST' }).then((p) => { setPay(p); refreshMe() })}>{t('pay.devSimulate')}</Button>}
         </>}
         {(pay.status === 'failed' || pay.status === 'expired') && <div className="mt-3"><Notice tone="red">{t(pay.status === 'failed' ? 'pay.failed' : 'pay.expired')}</Notice><Button className="mt-3" onClick={start}>{t('pay.retry')}</Button></div>}

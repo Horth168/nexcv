@@ -73,8 +73,28 @@ class WidgetIn(BaseModel):
 
 
 class GoogleIn(BaseModel):
-    credential: str = Field(max_length=4096)
+    credential: str = Field("", max_length=4096)      # ID token (Google Identity button / One Tap)
+    access_token: str = Field("", max_length=4096)    # OAuth token (NexCV's own styled Google button)
     language: str = "en"
+
+
+def verify_google_access_token(token: str) -> dict:
+    """Ask Google who the token belongs to and check it was issued to OUR client ID."""
+    import httpx
+    try:
+        info = httpx.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": token}, timeout=10).json()
+        if info.get("aud") != settings.GOOGLE_CLIENT_ID and info.get("azp") != settings.GOOGLE_CLIENT_ID:
+            raise ValueError("wrong audience")
+        if int(info.get("expires_in", 0)) <= 0:
+            raise ValueError("expired")
+        prof = httpx.get("https://openidconnect.googleapis.com/v1/userinfo", headers={"Authorization": f"Bearer {token}"},
+                         timeout=10).json()
+        if prof.get("sub") != info.get("sub"):
+            raise ValueError("subject mismatch")
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(401, "google_auth_failed") from e
+    return {"iss": "accounts.google.com", "sub": prof["sub"], "email": prof.get("email", ""),
+            "email_verified": bool(prof.get("email_verified")), "name": prof.get("name", "")}
 
 
 def _email_token(db: Session, user: User, purpose: str, minutes: int) -> str:
@@ -254,13 +274,16 @@ def link_telegram_widget(body: WidgetIn, user: User = Depends(get_current_user),
 def google_login(request: Request, body: GoogleIn, db: Session = Depends(get_db)):
     if not settings.GOOGLE_CLIENT_ID:
         raise HTTPException(503, "google_not_configured")
-    try:
-        from google.auth.transport import requests as google_requests
-        from google.oauth2 import id_token
-        info = id_token.verify_oauth2_token(body.credential, google_requests.Request(), settings.GOOGLE_CLIENT_ID,
-                                            clock_skew_in_seconds=10)
-    except Exception as e:  # noqa: BLE001
-        raise HTTPException(401, "google_auth_failed") from e
+    if body.access_token:
+        info = verify_google_access_token(body.access_token)
+    else:
+        try:
+            from google.auth.transport import requests as google_requests
+            from google.oauth2 import id_token
+            info = id_token.verify_oauth2_token(body.credential, google_requests.Request(), settings.GOOGLE_CLIENT_ID,
+                                                clock_skew_in_seconds=10)
+        except Exception as e:  # noqa: BLE001
+            raise HTTPException(401, "google_auth_failed") from e
     if info.get("iss") not in ("accounts.google.com", "https://accounts.google.com") or not info.get("sub"):
         raise HTTPException(401, "google_auth_failed")
     user, created = accounts.user_from_google(db, info, body.language)

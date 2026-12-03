@@ -3,13 +3,16 @@
 @tailwind utilities;
 
 html { -webkit-text-size-adjust: 100%; }
+html, body { max-width: 100%; overflow-x: clip; }  /* never scroll sideways on phones */
+#root { overflow-x: clip; }
 body { @apply bg-soft text-navy antialiased; overflow-x: hidden; }
 html[data-lang='km'] body { line-height: 1.7; }
 input, textarea, select { font-size: 16px; } /* no iOS zoom-on-focus */
 @media (min-width: 640px) { input, textarea, select { font-size: 15px; } }
 .in-telegram body { overscroll-behavior: none; }
 body { font-feature-settings: 'ss01', 'cv11'; letter-spacing: -0.006em; }
-.font-display { font-weight: 400; letter-spacing: -0.02em; }
+.font-display { font-weight: 700; letter-spacing: -0.035em; font-feature-settings: 'tnum' 0, 'ss01'; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
 html[data-lang='km'] .font-display, html[data-lang='zh'] .font-display { font-family: 'Geist Variable', 'Noto Sans Khmer Variable', 'Noto Sans SC', sans-serif; font-weight: 650; letter-spacing: -0.01em; }
 .paper-grid { background-image: linear-gradient(rgba(16,24,39,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(16,24,39,.045) 1px, transparent 1px);
   background-size: 40px 40px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%); }
@@ -95,3 +98,5 @@ button, a, [role='button'] { -webkit-tap-highlight-color: transparent; }
 .dark .footer-bg { background-color: #070C18; }
 .dark .text-slate-100 { color: #121B30; }
 .dark .bg-slate-100\/60 { background-color: rgba(28, 39, 66, .6); }
+:root { --khqr-page: #FFFFFF; }
+.dark { --khqr-page: #111A2E; }

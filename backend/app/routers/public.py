@@ -55,6 +55,8 @@ def public_config(db: Session = Depends(get_db)):
         "i18n_overrides": settings_store.get_setting(db, "i18n_overrides"),
         "google_client_id": settings.GOOGLE_CLIENT_ID,
         "telegram_bot_username": settings.TELEGRAM_BOT_USERNAME,
+        # the bot's numeric ID is public (it is the part of the token BEFORE the colon; the secret part is never sent)
+        "telegram_bot_id": settings.TELEGRAM_BOT_TOKEN.split(":", 1)[0] if settings.telegram_enabled else "",
         "telegram_mini_app_url": settings.TELEGRAM_MINI_APP_URL,
         "aba_enabled": settings.payway_enabled,
         "stars_enabled": settings.telegram_enabled,

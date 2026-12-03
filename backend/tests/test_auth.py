@@ -131,3 +131,30 @@ def test_account_delete_and_export(client):
     assert client.post("/api/me/delete", headers=h, json={"password": "password123", "confirm": "nope"}).status_code == 400
     assert client.post("/api/me/delete", headers=h, json={"password": "password123", "confirm": "DELETE"}).status_code == 200
     assert client.post("/api/auth/login", json={"email": "user@example.com", "password": "password123"}).status_code == 401
+
+
+def test_google_access_token_must_belong_to_our_client(client, monkeypatch):
+    from app.config import settings
+    monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", "our-client.apps.googleusercontent.com")
+
+    class R:
+        def __init__(self, d): self.d = d
+        def json(self): return self.d
+    calls = {}
+
+    def fake_get(url, params=None, headers=None, timeout=None):
+        if "tokeninfo" in url:
+            return R({"aud": calls.get("aud"), "sub": "g-1", "expires_in": "3000"})
+        return R({"sub": "g-1", "email": "g@example.com", "email_verified": True, "name": "G User"})
+    import httpx
+    monkeypatch.setattr(httpx, "get", fake_get)
+    calls["aud"] = "someone-elses-client"
+    assert client.post("/api/auth/google", json={"access_token": "x"}).status_code == 401
+    calls["aud"] = "our-client.apps.googleusercontent.com"
+    r = client.post("/api/auth/google", json={"access_token": "x"})
+    assert r.status_code == 200 and r.json()["created"] is True
+
+
+def test_config_exposes_only_public_bot_id(client):
+    cfg = client.get("/api/config").json()
+    assert cfg["telegram_bot_id"] == "123456" and "TEST-TOKEN" not in str(cfg)

@@ -221,7 +221,7 @@ export function Notice({ tone = 'blue', children }: { tone?: 'blue' | 'gold' | '
 
 export function PageTitle({ title, sub, action }: { title: ReactNode; sub?: ReactNode; action?: ReactNode }) {
   return <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-    <div><h1 className="font-display text-4xl leading-tight text-navy sm:text-5xl">{title}</h1>{sub && <p className="mt-2 max-w-2xl text-slate-600">{sub}</p>}</div>
+    <div><h1 className="font-display text-3xl leading-tight text-navy sm:text-4xl">{title}</h1>{sub && <p className="mt-2 max-w-2xl text-slate-600">{sub}</p>}</div>
     {action}
   </div>
 }

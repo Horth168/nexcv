@@ -141,7 +141,7 @@ function Footer() {
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
         <FooterLogo />
-        <p className="mt-4 max-w-xs font-display text-2xl leading-snug text-navy">{t('brand.tagline')}</p>
+        <p className="mt-4 max-w-xs font-display text-xl leading-snug text-navy">{t('brand.tagline')}</p>
         <p className="mt-2 max-w-xs text-sm text-slate-500">{t('brand.supporting')}</p>
       </div>
       {cols.map(([head, items]) => <div key={head}>

@@ -8,7 +8,7 @@ export type Me = { id: string; email: string | null; email_verified: boolean; na
   has_password: boolean; premium: boolean; premium_since: string | null; premium_source: string | null; providers: string[];
   telegram: { username: string; first_name: string } | null; reminders_opt_in: boolean }
 export type Config = { brand: string; pricing: { usd_cents: number; stars: number }; support: { email: string; telegram: string };
-  faq: { items: any[] }; i18n_overrides: any; google_client_id: string; telegram_bot_username: string;
+  faq: { items: any[] }; i18n_overrides: any; google_client_id: string; telegram_bot_username: string; telegram_bot_id: string;
   telegram_mini_app_url: string; aba_enabled: boolean; stars_enabled: boolean }
 
 type Ctx = { me: Me | null; ready: boolean; config: Config | null; refreshMe: () => Promise<Me | null>;

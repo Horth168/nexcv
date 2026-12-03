@@ -49,3 +49,14 @@ Inside Telegram, Premium is sold only with **Telegram Stars (currency `XTR`)** �
 The bot only messages users who opened it. It sends: account created, payment successful / Premium activated,
 security events (password changed/reset), refunds. **It never sends CV content.** Optional reminders are
 off by default (Account → “Send me occasional tips”).
+
+## 8. "Continue with Telegram" on the website
+The website's Telegram button uses Telegram's login popup. It only works after BotFather knows your site:
+BotFather → `/setdomain` → choose the bot → enter `nexcv-web.onrender.com` (or your own domain).
+Until `TELEGRAM_BOT_TOKEN` is set, the button shows "Coming soon".
+
+## 9. "Continue with Google"
+Google Cloud Console → APIs & Services → Credentials → **Create OAuth client ID** → *Web application*.
+Add your site under **Authorized JavaScript origins** (e.g. `https://nexcv-web.onrender.com`), then put the client ID
+in Render → nexcv-api → Environment → `GOOGLE_CLIENT_ID`. The client ID is public; there is no secret to store.
+The backend checks with Google that every sign-in token was issued to this client ID.
